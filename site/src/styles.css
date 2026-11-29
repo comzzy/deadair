@@ -727,6 +727,25 @@ a:hover {
   overflow-wrap: anywhere;
 }
 
+.clip-sound {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 5px;
+  border: 1px solid var(--rule);
+  font-family: "Sofia Sans Condensed", "Sofia Sans", sans-serif;
+  font-size: 10px;
+  line-height: 16px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--muted);
+  vertical-align: 1px;
+}
+
+.clip-sound.is-silent {
+  border-color: var(--muted);
+}
+
 .clip-flags {
   display: flex;
   align-items: center;
@@ -758,16 +777,66 @@ a:hover {
   min-width: 0;
 }
 
+.clip-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 10px;
+  margin: 0 0 8px;
+}
+
+.clip-name {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 14px;
+  line-height: 24px;
+  font-weight: 500;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.kind-badge {
+  display: inline-block;
+  padding: 0 8px;
+  border: 1px solid var(--rule);
+  font-family: "Sofia Sans Condensed", "Sofia Sans", sans-serif;
+  font-size: 12px;
+  line-height: 20px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.kind-badge.is-silent {
+  color: var(--muted);
+}
+
+.clip-explain {
+  margin: 0 0 4px;
+  font-size: 14px;
+  line-height: 24px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.clip-expected {
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 24px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
 .player {
-  border-top: 1px solid var(--rule);
-  padding: 16px 0 0;
+  min-width: 0;
 }
 
 .wave {
   display: block;
   width: 100%;
-  height: 64px;
-  margin: 0 0 12px;
+  height: 48px;
+  margin: 0 0 8px;
   background: #12171c;
   box-shadow: var(--inset), inset 0 0 0 1px var(--rule);
 }
@@ -792,87 +861,132 @@ a:hover {
   gap: 8px;
   font-size: 12px;
   line-height: 16px;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .boost input {
   width: 16px;
   height: 16px;
   margin: 0;
+  flex: 0 0 16px;
   accent-color: var(--amber);
 }
 
-.clip-kicker {
-  margin: 8px 0 0;
-  font-size: 12px;
-  line-height: 16px;
-  color: var(--muted);
-  overflow-wrap: anywhere;
-  white-space: normal;
+.sys-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
 }
 
-.clip-kicker strong {
-  color: var(--ink);
-  font-weight: 500;
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
-}
-
-.transcripts {
+.sys-row {
   display: grid;
-  grid-template-columns: repeat(var(--sys-n, 4), minmax(0, 1fr));
-  column-gap: var(--gutter);
-  margin-top: 16px;
-  padding-top: 16px;
-  box-shadow: inset 0 1px 0 var(--rule);
-}
-
-.tcol {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "name verdict"
+    "text text"
+    "more more";
+  column-gap: 12px;
+  row-gap: 6px;
+  align-items: start;
+  box-sizing: border-box;
   min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  padding: 10px 8px 10px 12px;
+  border-bottom: 1px solid var(--rule);
+  border-left: 3px solid transparent;
 }
 
-.tcol h3 {
+.sys-row.is-deadair {
+  border-left-color: var(--amber);
+}
+
+.sys-name {
+  grid-area: name;
   margin: 0;
   font-family: "Sofia Sans Condensed", "Sofia Sans", sans-serif;
   font-size: 14px;
-  line-height: 16px;
+  line-height: 20px;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+  overflow-wrap: anywhere;
+  min-width: 0;
 }
 
-.tstat {
-  margin: 0;
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
+.verdict {
+  grid-area: verdict;
+  display: inline-block;
+  max-width: 100%;
+  padding: 0 8px;
+  border: 1px solid var(--rule);
+  font-family: "Sofia Sans Condensed", "Sofia Sans", sans-serif;
   font-size: 12px;
-  line-height: 16px;
-  color: var(--muted);
+  line-height: 20px;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+  text-align: right;
   overflow-wrap: anywhere;
   white-space: normal;
 }
 
-.tbody {
-  margin: 0;
-  padding: 8px 0 0;
-  border-top: 1px solid var(--rule);
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 13px;
-  line-height: 24px;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  min-height: 80px;
+.verdict.is-bad {
+  color: var(--invented);
+  border-color: var(--invented);
 }
 
-.tbody.is-invented {
+.verdict.is-good {
+  color: var(--ok);
+  border-color: var(--ok);
+}
+
+.verdict.is-plain {
+  color: var(--muted);
+  border-color: var(--rule);
+}
+
+.written {
+  grid-area: text;
+  margin: 0;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 13px;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  min-width: 0;
+}
+
+.written.is-invented {
   color: var(--invented);
 }
 
-.tbody.is-empty {
-  color: var(--ok);
-  font-style: italic;
-  font-family: "Sofia Sans", sans-serif;
+.sys-more {
+  grid-area: more;
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--muted);
+  min-width: 0;
+}
+
+.sys-more summary {
+  cursor: pointer;
+  color: var(--muted);
+  width: max-content;
+  max-width: 100%;
+}
+
+.sys-more summary:hover {
+  color: var(--ink);
+}
+
+.sys-more ul {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sys-more li {
+  overflow-wrap: anywhere;
 }
 
 .caret {
@@ -887,12 +1001,6 @@ a:hover {
 
 @keyframes blink {
   50% { opacity: 0; }
-}
-
-.extra-transcript {
-  margin-top: 16px;
-  padding-top: 16px;
-  box-shadow: inset 0 1px 0 var(--rule);
 }
 
 .reference {
@@ -913,6 +1021,7 @@ a:hover {
   font-family: "IBM Plex Mono", ui-monospace, monospace;
   font-size: 13px;
   line-height: 24px;
+  overflow-wrap: anywhere;
 }
 
 .attribution {
@@ -920,6 +1029,7 @@ a:hover {
   font-size: 12px;
   line-height: 16px;
   color: var(--muted);
+  overflow-wrap: anywhere;
 }
 
 /* ---------- by kind ---------- */

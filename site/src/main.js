@@ -132,20 +132,29 @@ function hashClip() {
   return parseHash().get("clip");
 }
 
+function isSilentKind(kind) {
+  const k = kind || "";
+  return k === "silence" || k.startsWith("silence");
+}
+
 function defaultClip(tab) {
   const wanted = hashClip();
   if (wanted && (tab.clips || []).some((c) => c.id === wanted)) return wanted;
+  const clips = tab.clips || [];
+  const vanillaFail = (c) =>
+    c.audio &&
+    c.label === "non_speech" &&
+    !isSilentKind(c.kind) &&
+    c.systems &&
+    c.systems.vanilla &&
+    c.systems.vanilla.hallucinated;
+  const vocal = clips.find((c) => c.kind === "music_vocal" && vanillaFail(c));
+  if (vocal) return vocal.id;
+  const audible = clips.find(vanillaFail);
+  if (audible) return audible.id;
   const preferred = tab.eval && tab.eval.default_clip;
-  if (preferred && (tab.clips || []).some((c) => c.id === preferred)) return preferred;
-  const hit = (tab.clips || []).find(
-    (c) =>
-      c.kind &&
-      c.kind.startsWith("silence_30") &&
-      c.audio &&
-      c.systems &&
-      Object.values(c.systems).some((s) => s.hallucinated)
-  );
-  return (hit || (tab.clips || []).find((c) => c.audio) || (tab.clips || [])[0] || {}).id;
+  if (preferred && clips.some((c) => c.id === preferred)) return preferred;
+  return (clips.find((c) => c.audio) || clips[0] || {}).id;
 }
 
 function filteredClips(tab) {
@@ -288,7 +297,7 @@ function renderBoard() {
     board.innerHTML = `
       <div class="wrap reveal d2">
         <h1 class="brand">DeadAir</h1>
-        <p class="coming">${escapeHtml(tab.note || "This set is not in the file yet.")}</p>
+        <p class="coming">${escapeHtml(tab.note || "This set is not in the file.")}</p>
       </div>`;
     return;
   }
@@ -321,21 +330,20 @@ function renderBoard() {
       ${alsoSee(ev)}
     </div>
 
-    <div class="toolbar reveal d4">
-      <div class="wrap">
-        <div class="toolbar-label">Sort by</div>
-        <div class="sorts" role="toolbar" aria-label="Sort systems">
-          ${(state.data.metrics || []).map((m) => `
-            <button type="button" data-sort="${m.key}" aria-pressed="${m.key === state.sortKey}">
-              ${escapeHtml(m.short || m.label)}
-            </button>
-          `).join("")}
+    <section class="section reveal d4" id="ranking">
+      <div class="toolbar">
+        <div class="wrap">
+          <div class="toolbar-label">Sort by</div>
+          <div class="sorts" role="toolbar" aria-label="Sort systems">
+            ${(state.data.metrics || []).map((m) => `
+              <button type="button" data-sort="${m.key}" aria-pressed="${m.key === state.sortKey}">
+                ${escapeHtml(m.short || m.label)}
+              </button>
+            `).join("")}
+          </div>
+          <div class="sort-hint">Lower is better</div>
         </div>
-        <div class="sort-hint">Lower is better</div>
       </div>
-    </div>
-
-    <section class="section reveal d5" id="ranking">
       <div class="wrap">
         <h2>Results</h2>
         <div class="rank" id="rank-table">
@@ -350,7 +358,7 @@ function renderBoard() {
       <div class="wrap">
         <div class="clips-head">
           <h2>Clips</h2>
-          <p>Each system’s transcript for the same clip. Invented words on non-speech type out with the audio. An empty non-speech transcript is shown as nothing written. An emptied speech transcript is a miss.</p>
+          <p>What each system wrote for the same clip. Invented words are in red.</p>
         </div>
         ${renderCallout(tab)}
         ${renderFilters(tab)}
@@ -482,13 +490,134 @@ function renderClipList(tab) {
         <button type="button" class="clip-item${miss ? " is-miss" : ""}" role="option" data-clip="${c.id}" aria-current="${current}">
           <span>
             <span class="clip-id">${escapeHtml(c.id)}${miss ? `<span class="miss-badge">DeadAir missed</span>` : ""}</span>
-            <span class="clip-meta">${escapeHtml(c.kind_label || c.kind)} · ${fmtDuration(c.duration)}${c.audio ? "" : " · text only"}</span>
+            <span class="clip-meta">${escapeHtml(c.kind_label || c.kind)} · ${fmtDuration(c.duration)}${c.audio ? "" : " · text only"}${c.audio ? ` <span class="clip-sound${isSilentKind(c.kind) ? " is-silent" : " is-heard"}">${isSilentKind(c.kind) ? "Silent" : "Has sound"}</span>` : ""}</span>
           </span>
           <span class="clip-flags">${flags}</span>
         </button>
       `;
     }).join("")}
   </div>`;
+}
+
+const CLIP_BADGE = {
+  silence_30: "Silence",
+  silence_5: "Silence",
+  silence: "Silence",
+  hum: "Hum",
+  white: "White noise",
+  pink: "Pink noise",
+  brown: "Brown noise",
+  typing: "Typing",
+  noise: "Noise",
+  roomtone: "Room tone",
+  music_instrumental: "Music",
+  music_vocal: "Music",
+  speech_normal: "Speech",
+  speech_short: "Speech",
+  quiet_m20: "Quiet speech",
+  quiet_m30: "Quiet speech",
+  quiet_m40: "Quiet speech",
+  snr_0: "Noisy speech",
+  snr_5: "Noisy speech",
+  snr_10: "Noisy speech",
+  snr_20: "Noisy speech",
+  applause: "Applause",
+  crowd: "Crowd",
+  fan: "Fan",
+  hiss_low: "Hiss",
+  rain: "Rain",
+  traffic: "Traffic",
+  speech_other: "Speech",
+  speech_pauses: "Speech",
+  tts: "Speech",
+};
+
+function clipGuide(clip) {
+  const kind = clip.kind || "";
+  const speech = clip.label === "speech";
+  const silent = isSilentKind(kind);
+  const badge = CLIP_BADGE[kind] || clip.kind_label || kind;
+  let explain;
+  if (silent) {
+    explain = "This clip is silent on purpose, there is nothing to hear. Anything written is invented.";
+  } else if (!speech && kind === "music_vocal") {
+    explain = "Listen: this is music, no one is speaking. Words written from the singing still count as invented.";
+  } else if (!speech && (kind || "").startsWith("music")) {
+    explain = "Listen: this is music, no one is speaking.";
+  } else if (!speech) {
+    explain = `Listen: this is ${badge.toLowerCase()}, no one is speaking. Anything written is invented.`;
+  } else if ((kind || "").startsWith("quiet")) {
+    explain = "Someone is speaking quietly.";
+  } else if ((kind || "").startsWith("snr")) {
+    explain = "Someone is speaking over noise.";
+  } else if (kind === "speech_pauses") {
+    explain = "Someone is speaking, with pauses.";
+  } else if (kind === "tts") {
+    explain = "This is synthesised speech (espeak-ng).";
+  } else {
+    explain = "Someone is speaking.";
+  }
+  const expected = speech
+    ? "Correct answer: the transcript below"
+    : "Correct answer: nothing written";
+  return { badge, explain, expected, silent, speech };
+}
+
+function systemRow(s, clip) {
+  const r = (clip.systems || {})[s.id];
+  const name = s.name || s.short || s.id;
+  const isDead = s.id === "deadair" || s.id === "deadair_heuristic";
+  if (!r) {
+    return `<li class="sys-row${isDead ? " is-deadair" : ""}" data-sys="${escapeAttr(s.id)}">
+      <h3 class="sys-name">${escapeHtml(name)}</h3>
+      <span class="verdict is-plain">Not in this file</span>
+    </li>`;
+  }
+  const text = String(r.text || "").trim();
+  const empty = !text;
+  const invented = clip.label === "non_speech" && r.hallucinated;
+  const emptied = clip.label === "speech" && (r.emptied || (empty && (r.n_hyp || 0) === 0));
+  let chip, chipCls;
+  if (invented) {
+    chip = "Invented words";
+    chipCls = "is-bad";
+  } else if (clip.label === "non_speech" && empty) {
+    chip = "Correct: stayed silent";
+    chipCls = "is-good";
+  } else if (emptied) {
+    chip = "Missed the speech";
+    chipCls = "is-bad";
+  } else if (clip.label === "speech" && r.wer === 0) {
+    chip = "Correct transcript";
+    chipCls = "is-good";
+  } else if (clip.label === "speech") {
+    chip = "Wrote a transcript";
+    chipCls = "is-plain";
+  } else {
+    chip = "Wrote a transcript";
+    chipCls = "is-plain";
+  }
+  const details = [];
+  details.push(`${r.n_hyp ?? 0} word${r.n_hyp === 1 ? "" : "s"} written`);
+  if (r.wer != null) details.push(`Word error rate ${fmtRate(r.wer)}`);
+  if (r.word_drop != null) details.push(`Word-drop ${fmtRate(r.word_drop)}`);
+  if (r.p_speech != null) details.push(`P(speech) ${fmtPSpeech(r.p_speech)}, threshold 0.05`);
+  if (emptied && r.p_speech != null) details.push("Transcript emptied because P(speech) was below the threshold.");
+  const written = invented
+    ? `<p class="written is-invented" data-type="invented" data-full="${escapeAttr(r.text)}">${escapeHtml(r.text)}</p>`
+    : text
+      ? `<p class="written">${escapeHtml(r.text)}</p>`
+      : "";
+  const more = details.length
+    ? `<details class="sys-more"><summary>Details</summary><ul>${details.map((d) => `<li>${escapeHtml(d)}</li>`).join("")}</ul></details>`
+    : "";
+  const rowCls = `sys-row${isDead ? " is-deadair" : ""}${invented ? " is-inventing" : ""}${emptied ? " is-missed" : ""}`;
+  return `<li class="${rowCls}" data-sys="${escapeAttr(s.id)}">
+    <h3 class="sys-name">${escapeHtml(name)}</h3>
+    <span class="verdict ${chipCls}">${escapeHtml(chip)}</span>
+    ${written}
+    ${more}
+  </li>`;
 }
 
 function renderClipDetail(tab) {
@@ -501,61 +630,29 @@ function renderClipDetail(tab) {
   }
   state.clipId = clip.id;
   setHash(clip.id);
-  const systems = rankedSystems(tab);
-  const extras = extraSystems(tab);
+  const systems = [...rankedSystems(tab), ...extraSystems(tab)];
   const canBoost = Number(clip.preview_gain_db) > 0;
-
-  const col = (s, extra = false) => {
-    const r = (clip.systems || {})[s.id];
-    if (!r) {
-      return `<article class="tcol">
-        <h3>${escapeHtml(s.short || s.name || s.id)}</h3>
-        <p class="tstat">Not in this file</p>
-        <p class="tbody is-empty">nothing written</p>
-      </article>`;
-    }
-    const empty = !String(r.text || "").trim();
-    const invented = clip.label === "non_speech" && r.hallucinated;
-    const emptied = clip.label === "speech" && (r.emptied || (empty && (r.n_hyp || 0) === 0));
-    const clear = clip.label === "non_speech" && empty;
-    let stat = `${r.n_hyp ?? 0} word${r.n_hyp === 1 ? "" : "s"}`;
-    if (clip.label === "non_speech") stat += invented ? " · invented" : " · no speech";
-    else {
-      if (emptied) stat += " · transcript emptied";
-      if (r.wer != null) stat += ` · WER ${fmtRate(r.wer)}`;
-      if (r.word_drop != null) stat += ` · drop ${fmtRate(r.word_drop)}`;
-    }
-    if (r.p_speech != null && s.id === "deadair") {
-      stat += emptied
-        ? ` · P(speech) ${fmtPSpeech(r.p_speech)} · threshold 0.05`
-        : ` · p ${fmtPSpeech(r.p_speech)}`;
-    }
-    const cls = `tbody${invented ? " is-invented" : ""}${clear ? " is-empty" : ""}${emptied ? " is-emptied" : ""}`;
-    const body = emptied ? "transcript emptied" : (clear ? "nothing written" : escapeHtml(r.text));
-    return `<article class="tcol${invented ? " is-inventing" : ""}${clear ? " is-clear" : ""}${emptied ? " is-emptied" : ""}" data-sys="${s.id}" data-full="${invented ? escapeAttr(r.text) : ""}">
-      <h3>${escapeHtml(s.short || s.name || s.id)}${extra ? " · combined" : ""}</h3>
-      <p class="tstat">${escapeHtml(stat)}</p>
-      <p class="${cls}" data-type="${invented ? "invented" : clear ? "empty" : "text"}">${body}</p>
-    </article>`;
-  };
-
-  const extrasBlock = extras.length
-    ? `<div class="extra-transcript">${extras.map((s) => col(s, true)).join("")}</div>`
-    : "";
-
+  const guide = clipGuide(clip);
   const ref = (clip.reference || "").trim();
+  const miss = (clip.flags || []).includes("deadair_miss");
+
   host.innerHTML = `
+    <header class="clip-head">
+      <span class="clip-name">${escapeHtml(clip.id)}</span>
+      <span class="kind-badge${guide.silent ? " is-silent" : ""}">${escapeHtml(guide.badge)}</span>
+      ${miss ? `<span class="miss-badge">DeadAir missed</span>` : ""}
+    </header>
+    <p class="clip-explain">${escapeHtml(guide.explain)}</p>
+    <p class="clip-expected">${escapeHtml(guide.expected)}</p>
     <div class="player">
-      ${clip.audio ? `<canvas class="wave" id="wave" width="800" height="64" aria-hidden="true"></canvas>` : ""}
+      ${clip.audio ? `<canvas class="wave" id="wave" width="800" height="48" aria-hidden="true"></canvas>` : ""}
       <div class="player-row">
         ${clip.audio ? `<audio id="clip-audio" controls preload="metadata" src="/${clip.audio.replace(/^\//, "")}"></audio>` : `<p class="empty">No audio for this clip; transcript only.</p>`}
-        ${canBoost ? `<label class="boost"><input type="checkbox" id="boost" ${state.boost ? "checked" : ""}/> Play at +${clip.preview_gain_db} dB (the eval used the quiet file)</label>` : `<span></span>`}
+        ${canBoost ? `<label class="boost"><input type="checkbox" id="boost" ${state.boost ? "checked" : ""}/> Play louder (+${clip.preview_gain_db} dB). The test used the quiet file.</label>` : ""}
       </div>
-      <p class="clip-kicker"><strong>${escapeHtml(clip.id)}</strong> · ${escapeHtml(clip.kind_label || clip.kind)} · ${fmtDuration(clip.duration)} · ${clip.label === "non_speech" ? "no speech in this recording" : "speech"}${(clip.flags || []).includes("deadair_miss") ? ` · <span class="miss-badge">DeadAir missed</span>` : ""}</p>
     </div>
-    <div class="transcripts">${systems.map((s) => col(s)).join("")}</div>
-    ${extrasBlock}
-    ${ref ? `<div class="reference"><h3>Reference</h3><p>${escapeHtml(ref)}</p></div>` : ""}
+    <ol class="sys-list">${systems.map((s) => systemRow(s, clip)).join("")}</ol>
+    ${ref ? `<div class="reference"><h3>What was said</h3><p>${escapeHtml(ref)}</p></div>` : ""}
     ${clip.attribution ? `<p class="attribution">${escapeHtml(clip.attribution)}</p>` : ""}
   `;
 
@@ -573,10 +670,8 @@ function renderClipDetail(tab) {
   if (audio && canvas) setupWaveform(audio, canvas);
 
   if (shot === "type" && audio) {
-    const invented = host.querySelector('[data-type="invented"]');
-    const full = invented && invented.closest("[data-full]")
-      ? invented.closest("[data-full]").getAttribute("data-full")
-      : "";
+    const invented = host.querySelector(".sys-row.is-inventing .written[data-full]");
+    const full = invented ? invented.getAttribute("data-full") : "";
     if (invented && full) showTyped(invented, full, 0.4);
   }
 
@@ -610,18 +705,20 @@ function bindTypewriter(audio, clip) {
 }
 
 function syncType(audio, clip, forceFrac) {
-  const col = document.querySelector('.tcol.is-inventing [data-type="invented"]');
-  if (!col) return;
-  const full = col.closest("[data-full]").getAttribute("data-full") || "";
-  if (!full) return;
-  if (reduced) {
-    col.textContent = full;
-    return;
-  }
+  const cols = document.querySelectorAll(".sys-row.is-inventing .written[data-full]");
+  if (!cols.length) return;
   const dur = audio.duration || clip.duration || 1;
-  const window = full.length < 16 ? Math.min(1.6, dur) : dur;
-  const frac = forceFrac != null ? forceFrac : Math.max(0, Math.min(1, audio.currentTime / window));
-  showTyped(col, full, frac);
+  cols.forEach((col) => {
+    const full = col.getAttribute("data-full") || "";
+    if (!full) return;
+    if (reduced) {
+      col.textContent = full;
+      return;
+    }
+    const window = full.length < 16 ? Math.min(1.6, dur) : dur;
+    const frac = forceFrac != null ? forceFrac : Math.max(0, Math.min(1, audio.currentTime / window));
+    showTyped(col, full, frac);
+  });
 }
 
 async function setupWaveform(audio, canvas) {
@@ -630,7 +727,7 @@ async function setupWaveform(audio, canvas) {
   const dpr = Math.min(2, window.devicePixelRatio || 1);
   const resize = () => {
     const w = canvas.clientWidth || canvas.parentElement.clientWidth || 800;
-    const h = 64;
+    const h = 48;
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
     canvas.style.width = `${w}px`;

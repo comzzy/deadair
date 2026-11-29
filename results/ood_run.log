@@ -1,0 +1,137 @@
+OOD_EVAL_START 2026-11-29T20:01:02Z threshold=0.05 no retune
+system vanilla
+  vanilla 10/302
+  vanilla 20/302
+  vanilla 30/302
+  vanilla 40/302
+  vanilla 50/302
+  vanilla 60/302
+  vanilla 70/302
+  vanilla 80/302
+  vanilla 90/302
+  vanilla 100/302
+  vanilla 110/302
+  vanilla 120/302
+  vanilla 130/302
+  vanilla 140/302
+  vanilla 150/302
+  vanilla 160/302
+  vanilla 170/302
+  vanilla 180/302
+  vanilla 190/302
+  vanilla 200/302
+  vanilla 210/302
+  vanilla 220/302
+  vanilla 230/302
+  vanilla 240/302
+  vanilla 250/302
+  vanilla 260/302
+  vanilla 270/302
+  vanilla 280/302
+  vanilla 290/302
+  vanilla 300/302
+  vanilla 302/302
+system vad
+  vad 10/302
+  vad 20/302
+  vad 30/302
+  vad 40/302
+  vad 50/302
+  vad 60/302
+  vad 70/302
+  vad 80/302
+  vad 90/302
+  vad 100/302
+  vad 110/302
+  vad 120/302
+  vad 130/302
+  vad 140/302
+  vad 150/302
+  vad 160/302
+  vad 170/302
+  vad 180/302
+  vad 190/302
+  vad 200/302
+  vad 210/302
+  vad 220/302
+  vad 230/302
+  vad 240/302
+  vad 250/302
+  vad 260/302
+  vad 270/302
+  vad 280/302
+  vad 290/302
+  vad 300/302
+  vad 302/302
+system heuristics
+  heuristics 10/302
+  heuristics 20/302
+  heuristics 30/302
+  heuristics 40/302
+  heuristics 50/302
+  heuristics 60/302
+  heuristics 70/302
+  heuristics 80/302
+  heuristics 90/302
+  heuristics 100/302
+  heuristics 110/302
+  heuristics 120/302
+  heuristics 130/302
+  heuristics 140/302
+  heuristics 150/302
+  heuristics 160/302
+  heuristics 170/302
+  heuristics 180/302
+  heuristics 190/302
+  heuristics 200/302
+  heuristics 210/302
+  heuristics 220/302
+  heuristics 230/302
+  heuristics 240/302
+  heuristics 250/302
+  heuristics 260/302
+  heuristics 270/302
+  heuristics 280/302
+  heuristics 290/302
+  heuristics 300/302
+  heuristics 302/302
+system deadair
+/venv/main/lib/python3.12/site-packages/torch/nn/modules/transformer.py:533: UserWarning: The PyTorch API of nested tensors is in prototype stage and will change in the near future. We recommend specifying layout=torch.jagged when constructing a nested tensor, as this layout receives active development, has better operator coverage, and works with torch.compile. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/NestedTensorImpl.cpp:177.)
+  output = torch._nested_tensor_from_mask(
+  deadair 10/302
+  deadair 20/302
+  deadair 30/302
+  deadair 40/302
+  deadair 50/302
+  deadair 60/302
+  deadair 70/302
+  deadair 80/302
+  deadair 90/302
+  deadair 100/302
+  deadair 110/302
+  deadair 120/302
+  deadair 130/302
+  deadair 140/302
+  deadair 150/302
+  deadair 160/302
+  deadair 170/302
+  deadair 180/302
+  deadair 190/302
+  deadair 200/302
+  deadair 210/302
+  deadair 220/302
+  deadair 230/302
+  deadair 240/302
+  deadair 250/302
+  deadair 260/302
+  deadair 270/302
+  deadair 280/302
+  deadair 290/302
+  deadair 300/302
+  deadair 302/302
+wrote /workspace/deadair/results/ood_tiny_en.json
+vanilla: hall=0.8344370860927153 wph=4444.76821192053 wer=0.23936228697086312 drop=0.03925233644859813 quiet_wer=0.16477553034040454 quiet_drop=0.018253576714356193
+vad: hall=0.08609271523178808 wph=71.52317880794702 wer=0.23474436503573393 drop=0.035733919736118745 quiet_wer=0.15786877158362111 quiet_drop=0.016280217069560926
+heuristics: hall=0.019867549668874173 wph=14.304635761589404 wer=0.24035184167124793 drop=0.04980758658603628 quiet_wer=0.16724222989639861 quiet_drop=0.023186975826344353
+deadair: hall=0.0 wph=0.0 wer=0.23969213853765806 drop=0.04046179219351292 quiet_wer=0.16477553034040454 quiet_drop=0.018253576714356193
+OOD_EVAL_EXIT 0 at 2026-11-29T20:06:03Z

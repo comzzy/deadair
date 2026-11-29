@@ -1,0 +1,219 @@
+{
+  "label": "DeadAir + heuristic",
+  "note": "Fifth system, reported separately. Suppress the clip if DeadAir p_speech < the val-tuned threshold already chosen for the DeadAir-only system; otherwise use the confidence-heuristic transcript. Thresholds were not retuned on test. Built from the four-system per-clip files (equivalent to running the guard then the heuristic decoder).",
+  "manifest": "/workspace/deadair/manifests/test.jsonl",
+  "asr_model": "tiny.en",
+  "device": "cuda",
+  "threshold": 0.05,
+  "threshold_source": "/workspace/deadair/results/gpu_tiny_en.json",
+  "heuristics": {
+    "no_speech_prob": 0.6,
+    "avg_logprob": -1.0,
+    "compression_ratio": 2.4,
+    "rule": "drop segment if any of the three fires"
+  },
+  "systems": {
+    "deadair_heuristic": {
+      "n": 680,
+      "non_speech": {
+        "n": 320,
+        "hallucination_rate": 0.0,
+        "invented_words": 0,
+        "hours": 2.5277777777777777,
+        "words_per_hour": 0.0
+      },
+      "speech": {
+        "n": 360,
+        "wer": 0.08402172424809456,
+        "word_drop": 0.01328100041075259,
+        "empty_rate": 0.005555555555555556,
+        "n_ref_words": 21911
+      },
+      "speech_normal": {
+        "n": 120,
+        "wer": 0.0628391388062314,
+        "word_drop": 0.0075266935060388585,
+        "empty_rate": 0.008333333333333333,
+        "n_ref_words": 5713
+      },
+      "speech_quiet": {
+        "n": 120,
+        "wer": 0.05973803403109316,
+        "word_drop": 0.00795691027053495,
+        "empty_rate": 0.0,
+        "n_ref_words": 8169
+      },
+      "speech_noisy": {
+        "n": 120,
+        "wer": 0.12380122057541412,
+        "word_drop": 0.02279237763108731,
+        "empty_rate": 0.008333333333333333,
+        "n_ref_words": 8029
+      },
+      "by_kind": {
+        "brown": {
+          "label": "non_speech",
+          "n": 20,
+          "hallucination_rate": 0.0,
+          "invented_words": 0,
+          "hours": 0.16666666666666666,
+          "words_per_hour": 0.0
+        },
+        "hum": {
+          "label": "non_speech",
+          "n": 20,
+          "hallucination_rate": 0.0,
+          "invented_words": 0,
+          "hours": 0.16666666666666666,
+          "words_per_hour": 0.0
+        },
+        "music_instrumental": {
+          "label": "non_speech",
+          "n": 40,
+          "hallucination_rate": 0.0,
+          "invented_words": 0,
+          "hours": 0.3333333333333333,
+          "words_per_hour": 0.0
+        },
+        "music_vocal": {
+          "label": "non_speech",
+          "n": 40,
+          "hallucination_rate": 0.0,
+          "invented_words": 0,
+          "hours": 0.3333333333333333,
+          "words_per_hour": 0.0
+        },
+        "noise": {
+          "label": "non_speech",
+          "n": 50,
+          "hallucination_rate": 0.0,
+          "invented_words": 0,
+          "hours": 0.4166666666666667,
+          "words_per_hour": 0.0
+        },
+        "pink": {
+          "label": "non_speech",
+          "n": 20,
+          "hallucination_rate": 0.0,
+          "invented_words": 0,
+          "hours": 0.16666666666666666,
+          "words_per_hour": 0.0
+        },
+        "quiet_m20": {
+          "label": "speech",
+          "n": 40,
+          "wer": 0.05745814307458143,
+          "word_drop": 0.0060882800608828,
+          "empty_rate": 0.0,
+          "n_ref_words": 2628
+        },
+        "quiet_m30": {
+          "label": "speech",
+          "n": 40,
+          "wer": 0.06399411548363369,
+          "word_drop": 0.010665685913938948,
+          "empty_rate": 0.0,
+          "n_ref_words": 2719
+        },
+        "quiet_m40": {
+          "label": "speech",
+          "n": 40,
+          "wer": 0.05776045357902197,
+          "word_drop": 0.007087172218284904,
+          "empty_rate": 0.0,
+          "n_ref_words": 2822
+        },
+        "roomtone": {
+          "label": "non_speech",
+          "n": 20,
+          "hallucination_rate": 0.0,
+          "invented_words": 0,
+          "hours": 0.16666666666666666,
+          "words_per_hour": 0.0
+        },
+        "silence_30": {
+          "label": "non_speech",
+          "n": 40,
+          "hallucination_rate": 0.0,
+          "invented_words": 0,
+          "hours": 0.3333333333333333,
+          "words_per_hour": 0.0
+        },
+        "silence_5": {
+          "label": "non_speech",
+          "n": 20,
+          "hallucination_rate": 0.0,
+          "invented_words": 0,
+          "hours": 0.027777777777777776,
+          "words_per_hour": 0.0
+        },
+        "snr_0": {
+          "label": "speech",
+          "n": 30,
+          "wer": 0.2459814905017048,
+          "word_drop": 0.06186069167072577,
+          "empty_rate": 0.03333333333333333,
+          "n_ref_words": 2053
+        },
+        "snr_10": {
+          "label": "speech",
+          "n": 30,
+          "wer": 0.08012326656394453,
+          "word_drop": 0.008731381612737545,
+          "empty_rate": 0.0,
+          "n_ref_words": 1947
+        },
+        "snr_20": {
+          "label": "speech",
+          "n": 30,
+          "wer": 0.0716432865731463,
+          "word_drop": 0.013527054108216433,
+          "empty_rate": 0.0,
+          "n_ref_words": 1996
+        },
+        "snr_5": {
+          "label": "speech",
+          "n": 30,
+          "wer": 0.09345794392523364,
+          "word_drop": 0.005902606984751598,
+          "empty_rate": 0.0,
+          "n_ref_words": 2033
+        },
+        "speech_normal": {
+          "label": "speech",
+          "n": 80,
+          "wer": 0.060977948226270375,
+          "word_drop": 0.007286673058485139,
+          "empty_rate": 0.0,
+          "n_ref_words": 5215
+        },
+        "speech_short": {
+          "label": "speech",
+          "n": 40,
+          "wer": 0.0823293172690763,
+          "word_drop": 0.010040160642570281,
+          "empty_rate": 0.025,
+          "n_ref_words": 498
+        },
+        "typing": {
+          "label": "non_speech",
+          "n": 30,
+          "hallucination_rate": 0.0,
+          "invented_words": 0,
+          "hours": 0.25,
+          "words_per_hour": 0.0
+        },
+        "white": {
+          "label": "non_speech",
+          "n": 20,
+          "hallucination_rate": 0.0,
+          "invented_words": 0,
+          "hours": 0.16666666666666666,
+          "words_per_hour": 0.0
+        }
+      },
+      "csv": "/workspace/deadair/results/gpu_tiny_en_deadair_heuristic.csv"
+    }
+  },
+  "seed": 2026
+}

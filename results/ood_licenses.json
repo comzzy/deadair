@@ -1,0 +1,506 @@
+[
+  {
+    "path": "data/raw/ood/bigsoundbank/rain/0740.wav",
+    "kind": "rain",
+    "license": "CC0 1.0",
+    "source": "BigSoundBank",
+    "url": "https://bigsoundbank.com/UPLOAD/mp3/0740.mp3",
+    "id": "0740"
+  },
+  {
+    "path": "data/raw/ood/bigsoundbank/rain/1019.wav",
+    "kind": "rain",
+    "license": "CC0 1.0",
+    "source": "BigSoundBank",
+    "url": "https://bigsoundbank.com/UPLOAD/mp3/1019.mp3",
+    "id": "1019"
+  },
+  {
+    "path": "data/raw/ood/bigsoundbank/rain/1289.wav",
+    "kind": "rain",
+    "license": "CC0 1.0",
+    "source": "BigSoundBank",
+    "url": "https://bigsoundbank.com/UPLOAD/mp3/1289.mp3",
+    "id": "1289"
+  },
+  {
+    "path": "data/raw/ood/bigsoundbank/rain/0124.wav",
+    "kind": "rain",
+    "license": "CC0 1.0",
+    "source": "BigSoundBank",
+    "url": "https://bigsoundbank.com/UPLOAD/mp3/0124.mp3",
+    "id": "0124"
+  },
+  {
+    "path": "data/raw/ood/bigsoundbank/rain/0464.wav",
+    "kind": "rain",
+    "license": "CC0 1.0",
+    "source": "BigSoundBank",
+    "url": "https://bigsoundbank.com/UPLOAD/mp3/0464.mp3",
+    "id": "0464"
+  },
+  {
+    "path": "data/raw/ood/bigsoundbank/rain/0555.wav",
+    "kind": "rain",
+    "license": "CC0 1.0",
+    "source": "BigSoundBank",
+    "url": "https://bigsoundbank.com/UPLOAD/mp3/0555.mp3",
+    "id": "0555"
+  },
+  {
+    "path": "data/raw/ood/bigsoundbank/rain/1293.wav",
+    "kind": "rain",
+    "license": "CC0 1.0",
+    "source": "BigSoundBank",
+    "url": "https://bigsoundbank.com/UPLOAD/mp3/1293.mp3",
+    "id": "1293"
+  },
+  {
+    "path": "data/raw/ood/bigsoundbank/rain/1295.wav",
+    "kind": "rain",
+    "license": "CC0 1.0",
+    "source": "BigSoundBank",
+    "url": "https://bigsoundbank.com/UPLOAD/mp3/1295.mp3",
+    "id": "1295"
+  },
+  {
+    "path": "data/raw/ood/bigsoundbank/rain/2679.wav",
+    "kind": "rain",
+    "license": "CC0 1.0",
+    "source": "BigSoundBank",
+    "url": "https://bigsoundbank.com/UPLOAD/mp3/2679.mp3",
+    "id": "2679"
+  },
+  {
+    "path": "data/raw/ood/bigsoundbank/rain/1290.wav",
+    "kind": "rain",
+    "license": "CC0 1.0",
+    "source": "BigSoundBank",
+    "url": "https://bigsoundbank.com/UPLOAD/mp3/1290.mp3",
+    "id": "1290"
+  },
+  {
+    "path": "data/raw/ood/bigsoundbank/traffic/0608.wav",
+    "kind": "traffic",
+    "license": "CC0 1.0",
+    "source": "BigSoundBank",
+    "url": "https://bigsoundbank.com/UPLOAD/mp3/0608.mp3",
+    "id": "0608"
+  },
+  {
+    "path": "data/raw/ood/bigsoundbank/traffic/0641.wav",
+    "kind": "traffic",
+    "license": "CC0 1.0",
+    "source": "BigSoundBank",
+    "url": "https://bigsoundbank.com/UPLOAD/mp3/0641.mp3",
+    "id": "0641"
+  },
+  {
+    "path": "data/raw/ood/bigsoundbank/traffic/0080.wav",
+    "kind": "traffic",
+    "license": "CC0 1.0",
+    "source": "BigSoundBank",
+    "url": "https://bigsoundbank.com/UPLOAD/mp3/0080.mp3",
+    "id": "0080"
+  },
+  {
+    "path": "data/raw/ood/bigsoundbank/traffic/0081.wav",
+    "kind": "traffic",
+    "license": "CC0 1.0",
+    "source": "BigSoundBank",
+    "url": "https://bigsoundbank.com/UPLOAD/mp3/0081.mp3",
+    "id": "0081"
+  },
+  {
+    "path": "data/raw/ood/bigsoundbank/traffic/0370.wav",
+    "kind": "traffic",
+    "license": "CC0 1.0",
+    "source": "BigSoundBank",
+    "url": "https://bigsoundbank.com/UPLOAD/mp3/0370.mp3",
+    "id": "0370"
+  },
+  {
+    "path": "data/raw/ood/bigsoundbank/traffic/1078.wav",
+    "kind": "traffic",
+    "license": "CC0 1.0",
+    "source": "BigSoundBank",
+    "url": "https://bigsoundbank.com/UPLOAD/mp3/1078.mp3",
+    "id": "1078"
+  },
+  {
+    "path": "data/raw/ood/bigsoundbank/traffic/1713.wav",
+    "kind": "traffic",
+    "license": "CC0 1.0",
+    "source": "BigSoundBank",
+    "url": "https://bigsoundbank.com/UPLOAD/mp3/1713.mp3",
+    "id": "1713"
+  },
+  {
+    "path": "data/raw/ood/bigsoundbank/traffic/2752.wav",
+    "kind": "traffic",
+    "license": "CC0 1.0",
+    "source": "BigSoundBank",
+    "url": "https://bigsoundbank.com/UPLOAD/mp3/2752.mp3",
+    "id": "2752"
+  },
+  {
+    "path": "data/raw/ood/bigsoundbank/traffic/0640.wav",
+    "kind": "traffic",
+    "license": "CC0 1.0",
+    "source": "BigSoundBank",
+    "url": "https://bigsoundbank.com/UPLOAD/mp3/0640.mp3",
+    "id": "0640"
+  },
+  {
+    "path": "data/raw/ood/bigsoundbank/traffic/0909.wav",
+    "kind": "traffic",
+    "license": "CC0 1.0",
+    "source": "BigSoundBank",
+    "url": "https://bigsoundbank.com/UPLOAD/mp3/0909.mp3",
+    "id": "0909"
+  },
+  {
+    "path": "data/raw/ood/bigsoundbank/crowd/3515.wav",
+    "kind": "crowd",
+    "license": "CC0 1.0",
+    "source": "BigSoundBank",
+    "url": "https://bigsoundbank.com/UPLOAD/mp3/3515.mp3",
+    "id": "3515"
+  },
+  {
+    "path": "data/raw/ood/bigsoundbank/crowd/0108.wav",
+    "kind": "crowd",
+    "license": "CC0 1.0",
+    "source": "BigSoundBank",
+    "url": "https://bigsoundbank.com/UPLOAD/mp3/0108.mp3",
+    "id": "0108"
+  },
+  {
+    "path": "data/raw/ood/bigsoundbank/crowd/0130.wav",
+    "kind": "crowd",
+    "license": "CC0 1.0",
+    "source": "BigSoundBank",
+    "url": "https://bigsoundbank.com/UPLOAD/mp3/0130.mp3",
+    "id": "0130"
+  },
+  {
+    "path": "data/raw/ood/bigsoundbank/crowd/2728.wav",
+    "kind": "crowd",
+    "license": "CC0 1.0",
+    "source": "BigSoundBank",
+    "url": "https://bigsoundbank.com/UPLOAD/mp3/2728.mp3",
+    "id": "2728"
+  },
+  {
+    "path": "data/raw/ood/bigsoundbank/crowd/2729.wav",
+    "kind": "crowd",
+    "license": "CC0 1.0",
+    "source": "BigSoundBank",
+    "url": "https://bigsoundbank.com/UPLOAD/mp3/2729.mp3",
+    "id": "2729"
+  },
+  {
+    "path": "data/raw/ood/bigsoundbank/crowd/2968.wav",
+    "kind": "crowd",
+    "license": "CC0 1.0",
+    "source": "BigSoundBank",
+    "url": "https://bigsoundbank.com/UPLOAD/mp3/2968.mp3",
+    "id": "2968"
+  },
+  {
+    "path": "data/raw/ood/bigsoundbank/crowd/0825.wav",
+    "kind": "crowd",
+    "license": "CC0 1.0",
+    "source": "BigSoundBank",
+    "url": "https://bigsoundbank.com/UPLOAD/mp3/0825.mp3",
+    "id": "0825"
+  },
+  {
+    "path": "data/raw/ood/bigsoundbank/crowd/2486.wav",
+    "kind": "crowd",
+    "license": "CC0 1.0",
+    "source": "BigSoundBank",
+    "url": "https://bigsoundbank.com/UPLOAD/mp3/2486.mp3",
+    "id": "2486"
+  },
+  {
+    "path": "data/raw/ood/bigsoundbank/fan/0032.wav",
+    "kind": "fan",
+    "license": "CC0 1.0",
+    "source": "BigSoundBank",
+    "url": "https://bigsoundbank.com/UPLOAD/mp3/0032.mp3",
+    "id": "0032"
+  },
+  {
+    "path": "data/raw/ood/bigsoundbank/fan/0078.wav",
+    "kind": "fan",
+    "license": "CC0 1.0",
+    "source": "BigSoundBank",
+    "url": "https://bigsoundbank.com/UPLOAD/mp3/0078.mp3",
+    "id": "0078"
+  },
+  {
+    "path": "data/raw/ood/bigsoundbank/fan/0079.wav",
+    "kind": "fan",
+    "license": "CC0 1.0",
+    "source": "BigSoundBank",
+    "url": "https://bigsoundbank.com/UPLOAD/mp3/0079.mp3",
+    "id": "0079"
+  },
+  {
+    "path": "data/raw/ood/bigsoundbank/fan/0126.wav",
+    "kind": "fan",
+    "license": "CC0 1.0",
+    "source": "BigSoundBank",
+    "url": "https://bigsoundbank.com/UPLOAD/mp3/0126.mp3",
+    "id": "0126"
+  },
+  {
+    "path": "data/raw/ood/bigsoundbank/fan/1032.wav",
+    "kind": "fan",
+    "license": "CC0 1.0",
+    "source": "BigSoundBank",
+    "url": "https://bigsoundbank.com/UPLOAD/mp3/1032.mp3",
+    "id": "1032"
+  },
+  {
+    "path": "data/raw/ood/bigsoundbank/fan/1232.wav",
+    "kind": "fan",
+    "license": "CC0 1.0",
+    "source": "BigSoundBank",
+    "url": "https://bigsoundbank.com/UPLOAD/mp3/1232.mp3",
+    "id": "1232"
+  },
+  {
+    "path": "data/raw/ood/bigsoundbank/fan/1233.wav",
+    "kind": "fan",
+    "license": "CC0 1.0",
+    "source": "BigSoundBank",
+    "url": "https://bigsoundbank.com/UPLOAD/mp3/1233.mp3",
+    "id": "1233"
+  },
+  {
+    "path": "data/raw/ood/bigsoundbank/fan/2434.wav",
+    "kind": "fan",
+    "license": "CC0 1.0",
+    "source": "BigSoundBank",
+    "url": "https://bigsoundbank.com/UPLOAD/mp3/2434.mp3",
+    "id": "2434"
+  },
+  {
+    "path": "data/raw/ood/bigsoundbank/fan/1471.wav",
+    "kind": "fan",
+    "license": "CC0 1.0",
+    "source": "BigSoundBank",
+    "url": "https://bigsoundbank.com/UPLOAD/mp3/1471.mp3",
+    "id": "1471"
+  },
+  {
+    "path": "data/raw/ood/bigsoundbank/applause/0019.wav",
+    "kind": "applause",
+    "license": "CC0 1.0",
+    "source": "BigSoundBank",
+    "url": "https://bigsoundbank.com/UPLOAD/mp3/0019.mp3",
+    "id": "0019"
+  },
+  {
+    "path": "data/raw/ood/bigsoundbank/applause/0020.wav",
+    "kind": "applause",
+    "license": "CC0 1.0",
+    "source": "BigSoundBank",
+    "url": "https://bigsoundbank.com/UPLOAD/mp3/0020.mp3",
+    "id": "0020"
+  },
+  {
+    "path": "data/raw/ood/bigsoundbank/applause/0021.wav",
+    "kind": "applause",
+    "license": "CC0 1.0",
+    "source": "BigSoundBank",
+    "url": "https://bigsoundbank.com/UPLOAD/mp3/0021.mp3",
+    "id": "0021"
+  },
+  {
+    "path": "data/raw/ood/bigsoundbank/applause/2363.wav",
+    "kind": "applause",
+    "license": "CC0 1.0",
+    "source": "BigSoundBank",
+    "url": "https://bigsoundbank.com/UPLOAD/mp3/2363.mp3",
+    "id": "2363"
+  },
+  {
+    "path": "data/raw/ood/bigsoundbank/applause/1765.wav",
+    "kind": "applause",
+    "license": "CC0 1.0",
+    "source": "BigSoundBank",
+    "url": "https://bigsoundbank.com/UPLOAD/mp3/1765.mp3",
+    "id": "1765"
+  },
+  {
+    "path": "data/raw/ood/bigsoundbank/applause/0812.wav",
+    "kind": "applause",
+    "license": "CC0 1.0",
+    "source": "BigSoundBank",
+    "url": "https://bigsoundbank.com/UPLOAD/mp3/0812.mp3",
+    "id": "0812"
+  },
+  {
+    "path": "data/raw/ood/bigsoundbank/applause/2479.wav",
+    "kind": "applause",
+    "license": "CC0 1.0",
+    "source": "BigSoundBank",
+    "url": "https://bigsoundbank.com/UPLOAD/mp3/2479.mp3",
+    "id": "2479"
+  },
+  {
+    "path": "data/raw/ood/bigsoundbank/roomtone/3203.wav",
+    "kind": "roomtone",
+    "license": "CC0 1.0",
+    "source": "BigSoundBank",
+    "url": "https://bigsoundbank.com/UPLOAD/mp3/3203.mp3",
+    "id": "3203"
+  },
+  {
+    "path": "data/raw/ood/bigsoundbank/roomtone/3204.wav",
+    "kind": "roomtone",
+    "license": "CC0 1.0",
+    "source": "BigSoundBank",
+    "url": "https://bigsoundbank.com/UPLOAD/mp3/3204.mp3",
+    "id": "3204"
+  },
+  {
+    "path": "data/raw/ood/bigsoundbank/roomtone/2388.wav",
+    "kind": "roomtone",
+    "license": "CC0 1.0",
+    "source": "BigSoundBank",
+    "url": "https://bigsoundbank.com/UPLOAD/mp3/2388.mp3",
+    "id": "2388"
+  },
+  {
+    "path": "data/raw/ood/music_instrumental/Carefree.wav",
+    "kind": "music_instrumental",
+    "license": "CC BY 3.0",
+    "source": "Kevin MacLeod, incompetech.com",
+    "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Carefree.mp3",
+    "title": "Carefree.mp3"
+  },
+  {
+    "path": "data/raw/ood/music_instrumental/Monkeys_Spinning_Monkeys.wav",
+    "kind": "music_instrumental",
+    "license": "CC BY 3.0",
+    "source": "Kevin MacLeod, incompetech.com",
+    "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Monkeys%20Spinning%20Monkeys.mp3",
+    "title": "Monkeys Spinning Monkeys.mp3"
+  },
+  {
+    "path": "data/raw/ood/music_instrumental/Fluffing_a_Duck.wav",
+    "kind": "music_instrumental",
+    "license": "CC BY 3.0",
+    "source": "Kevin MacLeod, incompetech.com",
+    "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Fluffing%20a%20Duck.mp3",
+    "title": "Fluffing a Duck.mp3"
+  },
+  {
+    "path": "data/raw/ood/music_instrumental/Sneaky_Snitch.wav",
+    "kind": "music_instrumental",
+    "license": "CC BY 3.0",
+    "source": "Kevin MacLeod, incompetech.com",
+    "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Sneaky%20Snitch.mp3",
+    "title": "Sneaky Snitch.mp3"
+  },
+  {
+    "path": "data/raw/ood/music_instrumental/Investigations.wav",
+    "kind": "music_instrumental",
+    "license": "CC BY 3.0",
+    "source": "Kevin MacLeod, incompetech.com",
+    "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Investigations.mp3",
+    "title": "Investigations.mp3"
+  },
+  {
+    "path": "data/raw/ood/music_instrumental/Hidden_Agenda.wav",
+    "kind": "music_instrumental",
+    "license": "CC BY 3.0",
+    "source": "Kevin MacLeod, incompetech.com",
+    "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Hidden%20Agenda.mp3",
+    "title": "Hidden Agenda.mp3"
+  },
+  {
+    "path": "data/raw/ood/music_instrumental/Amazing_Plan.wav",
+    "kind": "music_instrumental",
+    "license": "CC BY 3.0",
+    "source": "Kevin MacLeod, incompetech.com",
+    "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Amazing%20Plan.mp3",
+    "title": "Amazing Plan.mp3"
+  },
+  {
+    "path": "data/raw/ood/music_instrumental/Easy_Lemon.wav",
+    "kind": "music_instrumental",
+    "license": "CC BY 3.0",
+    "source": "Kevin MacLeod, incompetech.com",
+    "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Easy%20Lemon.mp3",
+    "title": "Easy Lemon.mp3"
+  },
+  {
+    "path": "data/raw/ood/music_instrumental/Happy_Boy_Theme.wav",
+    "kind": "music_instrumental",
+    "license": "CC BY 3.0",
+    "source": "Kevin MacLeod, incompetech.com",
+    "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Happy%20Boy%20Theme.mp3",
+    "title": "Happy Boy Theme.mp3"
+  },
+  {
+    "path": "data/raw/ood/music_instrumental/Midnight_Tale.wav",
+    "kind": "music_instrumental",
+    "license": "CC BY 3.0",
+    "source": "Kevin MacLeod, incompetech.com",
+    "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Midnight%20Tale.mp3",
+    "title": "Midnight Tale.mp3"
+  },
+  {
+    "path": "data/raw/ood/music_instrumental/Our_Story_Begins.wav",
+    "kind": "music_instrumental",
+    "license": "CC BY 3.0",
+    "source": "Kevin MacLeod, incompetech.com",
+    "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Our%20Story%20Begins.mp3",
+    "title": "Our Story Begins.mp3"
+  },
+  {
+    "path": "data/raw/ood/music_instrumental/The_Builder.wav",
+    "kind": "music_instrumental",
+    "license": "CC BY 3.0",
+    "source": "Kevin MacLeod, incompetech.com",
+    "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/The%20Builder.mp3",
+    "title": "The Builder.mp3"
+  },
+  {
+    "path": "data/raw/ood/music_vocal/Myra_Briggs_-_39_-_Voices_Love_it_All.wav",
+    "kind": "music_vocal",
+    "license": "CC0 1.0",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Myra_Briggs_-_39_-_Voices_Love_it_All.ogg",
+    "title": "Myra_Briggs_-_39_-_Voices_Love_it_All.ogg"
+  },
+  {
+    "path": "data/raw/ood/music_vocal/Demoiselle_D\u00f6ner_-_04_-_Mais_vaincus.wav",
+    "kind": "music_vocal",
+    "license": "CC0 1.0",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Demoiselle_D%C3%B6ner_-_04_-_Mais_vaincus.oga",
+    "title": "Demoiselle_D\u00f6ner_-_04_-_Mais_vaincus.oga"
+  },
+  {
+    "path": "data/raw/ood/music_vocal/Buddham_Saranam_Gacchami_-_Male_Voice__with_Female_Chorus.wav",
+    "kind": "music_vocal",
+    "license": "CC0 1.0",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Buddham_Saranam_Gacchami_-_Male_Voice%2C_with_Female_Chorus.oga",
+    "title": "Buddham_Saranam_Gacchami_-_Male_Voice,_with_Female_Chorus.oga"
+  },
+  {
+    "path": "data/raw/ood/music_vocal/Kanun_music_and_singing_during_the_5th_anniversary_of_Wikimedia_Armenia.wav",
+    "kind": "music_vocal",
+    "license": "CC0 1.0",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kanun_music_and_singing_during_the_5th_anniversary_of_Wikimedia_Armenia.ogg",
+    "title": "Kanun_music_and_singing_during_the_5th_anniversary_of_Wikimedia_Armenia.ogg"
+  }
+]

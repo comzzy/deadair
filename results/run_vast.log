@@ -1,0 +1,433 @@
+START 2026-11-29T19:24:27Z
+time budget 9000s, device=cuda
+speech counts {'train': 28539, 'val': 2703, 'test': 2620}
+musan {'music_instrumental': {'train': 304, 'val': 58, 'test': 72}, 'music_vocal': {'train': 145, 'val': 41, 'test': 40}, 'noise': {'train': 656, 'val': 142, 'test': 132}}
+keyboard {'train': 6, 'val': 2, 'test': 2}
+train: 1900 recipes
+val: 508 recipes
+test: 680 recipes
+test_cpu: 81 recipes
+  0%|                                              | 0.00/72.1M [00:00<?, ?iB/s] 10%|███▌                                 | 6.89M/72.1M [00:00<00:00, 72.2MiB/s] 23%|████████▍                            | 16.5M/72.1M [00:00<00:00, 86.3MiB/s] 41%|███████████████▌                      | 29.6M/72.1M [00:00<00:00, 109MiB/s] 56%|█████████████████████▏                | 40.1M/72.1M [00:00<00:00, 109MiB/s] 71%|██████████████████████████▊           | 50.9M/72.1M [00:00<00:00, 111MiB/s] 85%|████████████████████████████████▍     | 61.5M/72.1M [00:00<00:00, 106MiB/s]100%|██████████████████████████████████████| 72.1M/72.1M [00:00<00:00, 108MiB/s]
+extracting features with tiny.en on cuda (train=1900 val=508)
+  train features 50/1900
+  train features 100/1900
+  train features 150/1900
+  train features 200/1900
+  train features 250/1900
+  train features 300/1900
+  train features 350/1900
+  train features 400/1900
+  train features 450/1900
+  train features 500/1900
+  train features 550/1900
+  train features 600/1900
+  train features 650/1900
+  train features 700/1900
+  train features 750/1900
+  train features 800/1900
+  train features 850/1900
+  train features 900/1900
+  train features 950/1900
+  train features 1000/1900
+  train features 1050/1900
+  train features 1100/1900
+  train features 1150/1900
+  train features 1200/1900
+  train features 1250/1900
+  train features 1300/1900
+  train features 1350/1900
+  train features 1400/1900
+  train features 1450/1900
+  train features 1500/1900
+  train features 1550/1900
+  train features 1600/1900
+  train features 1650/1900
+  train features 1700/1900
+  train features 1750/1900
+  train features 1800/1900
+  train features 1850/1900
+  train features 1900/1900
+  val features 50/508
+  val features 100/508
+  val features 150/508
+  val features 200/508
+  val features 250/508
+  val features 300/508
+  val features 350/508
+  val features 400/508
+  val features 450/508
+  val features 500/508
+/venv/main/lib/python3.12/site-packages/torch/nn/modules/transformer.py:533: UserWarning: The PyTorch API of nested tensors is in prototype stage and will change in the near future. We recommend specifying layout=torch.jagged when constructing a nested tensor, as this layout receives active development, has better operator coverage, and works with torch.compile. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/NestedTensorImpl.cpp:177.)
+  output = torch._nested_tensor_from_mask(
+epoch 1 train_loss=0.0800 val_loss=0.0004 val_acc=1.000
+epoch 2 train_loss=0.0064 val_loss=0.0004 val_acc=1.000
+epoch 3 train_loss=0.0004 val_loss=0.0012 val_acc=1.000
+epoch 4 train_loss=0.0002 val_loss=0.0004 val_acc=1.000
+epoch 5 train_loss=0.0001 val_loss=0.0002 val_acc=1.000
+epoch 6 train_loss=0.0001 val_loss=0.0001 val_acc=1.000
+epoch 7 train_loss=0.0000 val_loss=0.0001 val_acc=1.000
+epoch 8 train_loss=0.0000 val_loss=0.0001 val_acc=1.000
+wrote /workspace/deadair/checkpoints/deadair.pt (best val acc=1.000)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+tuning threshold on /workspace/deadair/manifests/val.jsonl
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/deadair/deadair/__main__.py", line 24, in <module>
+    main()
+  File "/workspace/deadair/deadair/__main__.py", line 20, in main
+    m(rest)
+  File "/workspace/deadair/deadair/evaluate.py", line 224, in main
+    text = engine.transcribe(audio, "vanilla").text
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/deadair/deadair/transcribe.py", line 98, in transcribe
+    segs = self._decode(audio, vad_filter=False, raw=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/deadair/deadair/transcribe.py", line 80, in _decode
+    for s in segments:
+             ^^^^^^^^
+  File "/workspace/deadair/.venv/lib/python3.12/site-packages/faster_whisper/transcribe.py", line 1190, in generate_segments
+    encoder_output = self.encode(segment)
+                     ^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/deadair/.venv/lib/python3.12/site-packages/faster_whisper/transcribe.py", line 1400, in encode
+    return self.model.encode(features, to_cpu=to_cpu)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Library libcublas.so.12 is not found or cannot be loaded
+EXIT 0 at 2026-11-29T19:26:31Z
+EVAL_RESTART 2026-11-29T19:29:09Z remain=8718
+tuning threshold on /workspace/deadair/manifests/val.jsonl
+/venv/main/lib/python3.12/site-packages/torch/nn/modules/transformer.py:533: UserWarning: The PyTorch API of nested tensors is in prototype stage and will change in the near future. We recommend specifying layout=torch.jagged when constructing a nested tensor, as this layout receives active development, has better operator coverage, and works with torch.compile. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/NestedTensorImpl.cpp:177.)
+  output = torch._nested_tensor_from_mask(
+  tune 10/508
+  tune 20/508
+  tune 30/508
+  tune 40/508
+  tune 50/508
+  tune 60/508
+  tune 70/508
+  tune 80/508
+  tune 90/508
+  tune 100/508
+  tune 110/508
+  tune 120/508
+  tune 130/508
+  tune 140/508
+  tune 150/508
+  tune 160/508
+  tune 170/508
+  tune 180/508
+  tune 190/508
+  tune 200/508
+  tune 210/508
+  tune 220/508
+  tune 230/508
+  tune 240/508
+  tune 250/508
+  tune 260/508
+  tune 270/508
+  tune 280/508
+  tune 290/508
+  tune 300/508
+  tune 310/508
+  tune 320/508
+  tune 330/508
+  tune 340/508
+  tune 350/508
+  tune 360/508
+  tune 370/508
+  tune 380/508
+  tune 390/508
+  tune 400/508
+  tune 410/508
+  tune 420/508
+  tune 430/508
+  tune 440/508
+  tune 450/508
+  tune 460/508
+  tune 470/508
+  tune 480/508
+  tune 490/508
+  tune 500/508
+chosen threshold=0.05
+system vanilla
+  vanilla 10/680
+  vanilla 20/680
+  vanilla 30/680
+  vanilla 40/680
+  vanilla 50/680
+  vanilla 60/680
+  vanilla 70/680
+  vanilla 80/680
+  vanilla 90/680
+  vanilla 100/680
+  vanilla 110/680
+  vanilla 120/680
+  vanilla 130/680
+  vanilla 140/680
+  vanilla 150/680
+  vanilla 160/680
+  vanilla 170/680
+  vanilla 180/680
+  vanilla 190/680
+  vanilla 200/680
+  vanilla 210/680
+  vanilla 220/680
+  vanilla 230/680
+  vanilla 240/680
+  vanilla 250/680
+  vanilla 260/680
+  vanilla 270/680
+  vanilla 280/680
+  vanilla 290/680
+  vanilla 300/680
+  vanilla 310/680
+  vanilla 320/680
+  vanilla 330/680
+  vanilla 340/680
+  vanilla 350/680
+  vanilla 360/680
+  vanilla 370/680
+  vanilla 380/680
+  vanilla 390/680
+  vanilla 400/680
+  vanilla 410/680
+  vanilla 420/680
+  vanilla 430/680
+  vanilla 440/680
+  vanilla 450/680
+  vanilla 460/680
+  vanilla 470/680
+  vanilla 480/680
+  vanilla 490/680
+  vanilla 500/680
+  vanilla 510/680
+  vanilla 520/680
+  vanilla 530/680
+  vanilla 540/680
+  vanilla 550/680
+  vanilla 560/680
+  vanilla 570/680
+  vanilla 580/680
+  vanilla 590/680
+  vanilla 600/680
+  vanilla 610/680
+  vanilla 620/680
+  vanilla 630/680
+  vanilla 640/680
+  vanilla 650/680
+  vanilla 660/680
+  vanilla 670/680
+  vanilla 680/680
+system vad
+  vad 10/680
+  vad 20/680
+  vad 30/680
+  vad 40/680
+  vad 50/680
+  vad 60/680
+  vad 70/680
+  vad 80/680
+  vad 90/680
+  vad 100/680
+  vad 110/680
+  vad 120/680
+  vad 130/680
+  vad 140/680
+  vad 150/680
+  vad 160/680
+  vad 170/680
+  vad 180/680
+  vad 190/680
+  vad 200/680
+  vad 210/680
+  vad 220/680
+  vad 230/680
+  vad 240/680
+  vad 250/680
+  vad 260/680
+  vad 270/680
+  vad 280/680
+  vad 290/680
+  vad 300/680
+  vad 310/680
+  vad 320/680
+  vad 330/680
+  vad 340/680
+  vad 350/680
+  vad 360/680
+  vad 370/680
+  vad 380/680
+  vad 390/680
+  vad 400/680
+  vad 410/680
+  vad 420/680
+  vad 430/680
+  vad 440/680
+  vad 450/680
+  vad 460/680
+  vad 470/680
+  vad 480/680
+  vad 490/680
+  vad 500/680
+  vad 510/680
+  vad 520/680
+  vad 530/680
+  vad 540/680
+  vad 550/680
+  vad 560/680
+  vad 570/680
+  vad 580/680
+  vad 590/680
+  vad 600/680
+  vad 610/680
+  vad 620/680
+  vad 630/680
+  vad 640/680
+  vad 650/680
+  vad 660/680
+  vad 670/680
+  vad 680/680
+system heuristics
+  heuristics 10/680
+  heuristics 20/680
+  heuristics 30/680
+  heuristics 40/680
+  heuristics 50/680
+  heuristics 60/680
+  heuristics 70/680
+  heuristics 80/680
+  heuristics 90/680
+  heuristics 100/680
+  heuristics 110/680
+  heuristics 120/680
+  heuristics 130/680
+  heuristics 140/680
+  heuristics 150/680
+  heuristics 160/680
+  heuristics 170/680
+  heuristics 180/680
+  heuristics 190/680
+  heuristics 200/680
+  heuristics 210/680
+  heuristics 220/680
+  heuristics 230/680
+  heuristics 240/680
+  heuristics 250/680
+  heuristics 260/680
+  heuristics 270/680
+  heuristics 280/680
+  heuristics 290/680
+  heuristics 300/680
+  heuristics 310/680
+  heuristics 320/680
+  heuristics 330/680
+  heuristics 340/680
+  heuristics 350/680
+  heuristics 360/680
+  heuristics 370/680
+  heuristics 380/680
+  heuristics 390/680
+  heuristics 400/680
+  heuristics 410/680
+  heuristics 420/680
+  heuristics 430/680
+  heuristics 440/680
+  heuristics 450/680
+  heuristics 460/680
+  heuristics 470/680
+  heuristics 480/680
+  heuristics 490/680
+  heuristics 500/680
+  heuristics 510/680
+  heuristics 520/680
+  heuristics 530/680
+  heuristics 540/680
+  heuristics 550/680
+  heuristics 560/680
+  heuristics 570/680
+  heuristics 580/680
+  heuristics 590/680
+  heuristics 600/680
+  heuristics 610/680
+  heuristics 620/680
+  heuristics 630/680
+  heuristics 640/680
+  heuristics 650/680
+  heuristics 660/680
+  heuristics 670/680
+  heuristics 680/680
+system deadair
+  deadair 10/680
+  deadair 20/680
+  deadair 30/680
+  deadair 40/680
+  deadair 50/680
+  deadair 60/680
+  deadair 70/680
+  deadair 80/680
+  deadair 90/680
+  deadair 100/680
+  deadair 110/680
+  deadair 120/680
+  deadair 130/680
+  deadair 140/680
+  deadair 150/680
+  deadair 160/680
+  deadair 170/680
+  deadair 180/680
+  deadair 190/680
+  deadair 200/680
+  deadair 210/680
+  deadair 220/680
+  deadair 230/680
+  deadair 240/680
+  deadair 250/680
+  deadair 260/680
+  deadair 270/680
+  deadair 280/680
+  deadair 290/680
+  deadair 300/680
+  deadair 310/680
+  deadair 320/680
+  deadair 330/680
+  deadair 340/680
+  deadair 350/680
+  deadair 360/680
+  deadair 370/680
+  deadair 380/680
+  deadair 390/680
+  deadair 400/680
+  deadair 410/680
+  deadair 420/680
+  deadair 430/680
+  deadair 440/680
+  deadair 450/680
+  deadair 460/680
+  deadair 470/680
+  deadair 480/680
+  deadair 490/680
+  deadair 500/680
+  deadair 510/680
+  deadair 520/680
+  deadair 530/680
+  deadair 540/680
+  deadair 550/680
+  deadair 560/680
+  deadair 570/680
+  deadair 580/680
+  deadair 590/680
+  deadair 600/680
+  deadair 610/680
+  deadair 620/680
+  deadair 630/680
+  deadair 640/680
+  deadair 650/680
+  deadair 660/680
+  deadair 670/680
+  deadair 680/680
+wrote /workspace/deadair/results/gpu_tiny_en.json
+vanilla: hall=0.734375 wph=3093.2307692307695 wer=0.0837022500114098 drop=0.009036556980512072 quiet_wer=0.05937079201860693 quiet_drop=0.00758966825804872
+vad: hall=0.059375 wph=236.17582417582418 wer=0.08160284788462416 drop=0.009858062160558623 quiet_wer=0.059493206022769 quiet_drop=0.0082017382788591
+heuristics: hall=0.03125 wph=134.5054945054945 wer=0.08402172424809456 drop=0.01328100041075259 quiet_wer=0.05973803403109316 quiet_drop=0.00795691027053495
+deadair: hall=0.0 wph=0.0 wer=0.0837022500114098 drop=0.009036556980512072 quiet_wer=0.05937079201860693 quiet_drop=0.00758966825804872
+EVAL_EXIT 0 at 2026-11-29T19:42:25Z

@@ -1,0 +1,27 @@
+{
+  "seed": 2043,
+  "n": 302,
+  "labels": {
+    "non_speech": 151,
+    "speech": 151
+  },
+  "kinds": {
+    "applause": 7,
+    "crowd": 20,
+    "fan": 10,
+    "hiss_low": 10,
+    "music_instrumental": 22,
+    "music_vocal": 18,
+    "quiet_m40": 30,
+    "rain": 22,
+    "roomtone": 12,
+    "silence": 10,
+    "snr_0": 25,
+    "snr_5": 20,
+    "speech_other": 40,
+    "speech_pauses": 20,
+    "traffic": 20,
+    "tts": 16
+  },
+  "notes": "OOD test. Speech from LibriSpeech test-other and dev-other (not used in the original splits), plus espeak-ng TTS. Non-speech from BigSoundBank (CC0), Kevin MacLeod / incompetech (CC BY 3.0, instrumental), Wikimedia Commons CC0 vocal music, and synthetic silence / very low-level hiss. No MUSAN, no keyboard pack, no train-clean-100/dev-clean/test-clean, no ESC-50 or other NC sets."
+}

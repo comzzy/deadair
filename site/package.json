@@ -1,0 +1,17 @@
+{
+  "name": "deadair-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "data": "PYTHONPATH=/workspace/deadair /workspace/deadair/.venv/bin/python scripts/build-eval.py"
+  },
+  "devDependencies": {
+    "vite": "^6.3.5"
+  },
+  "allowScripts": {
+    "esbuild@0.25.12": true
+  }
+}

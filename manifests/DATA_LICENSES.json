@@ -1,0 +1,26 @@
+{
+  "LibriSpeech": {
+    "license": "CC BY 4.0",
+    "url": "https://www.openslr.org/12/",
+    "used_for": "speech windows and transcripts (train-clean-100 / dev-clean / test-clean)"
+  },
+  "MUSAN": {
+    "license": "CC BY 4.0 overall (OpenSLR 17). Individual files have their own CC or US public-domain terms in each subdirectory LICENSE; MUSAN only includes commercially usable items. We keep those LICENSE files next to the audio and do not vendor the corpus in git.",
+    "url": "https://www.openslr.org/17/",
+    "used_for": "music (vocal and instrumental) and noise, including street/crowd when the path matches"
+  },
+  "Keyboard Soundpack #1": {
+    "license": "CC0 1.0",
+    "author": "unicaegames",
+    "url": "https://opengameart.org/content/keyboard-soundpack-1-typing-and-single-keystrokes",
+    "used_for": "Human Typing recordings only (not the generated pack, unless needed as a fallback)"
+  },
+  "synthetic": {
+    "license": "generated in this repo (MIT, same as the code)",
+    "used_for": "digital silence, white/pink/brown noise, mains hum, low-passed roomtone"
+  },
+  "excluded": [
+    "ESC-50 and UrbanSound8K (CC BY-NC) were not used",
+    "MMAudio weights and any other NC material were not used"
+  ]
+}

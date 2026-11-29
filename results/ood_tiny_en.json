@@ -1,0 +1,703 @@
+{
+  "manifest": "/workspace/deadair/manifests/ood.jsonl",
+  "asr_model": "tiny.en",
+  "device": "cuda",
+  "systems": {
+    "vanilla": {
+      "n": 302,
+      "non_speech": {
+        "n": 151,
+        "hallucination_rate": 0.8344370860927153,
+        "invented_words": 5593,
+        "hours": 1.2583333333333333,
+        "words_per_hour": 4444.76821192053
+      },
+      "speech": {
+        "n": 151,
+        "wer": 0.23936228697086312,
+        "word_drop": 0.03925233644859813,
+        "empty_rate": 0.0,
+        "n_ref_words": 9095
+      },
+      "speech_normal": {
+        "n": 0,
+        "wer": null,
+        "word_drop": null,
+        "empty_rate": null
+      },
+      "speech_quiet": {
+        "n": 30,
+        "wer": 0.16477553034040454,
+        "word_drop": 0.018253576714356193,
+        "empty_rate": 0.0,
+        "n_ref_words": 2027
+      },
+      "speech_noisy": {
+        "n": 45,
+        "wer": 0.39785266925141666,
+        "word_drop": 0.07575305696391291,
+        "empty_rate": 0.0,
+        "n_ref_words": 3353
+      },
+      "by_kind": {
+        "applause": {
+          "label": "non_speech",
+          "n": 7,
+          "hallucination_rate": 0.8571428571428571,
+          "invented_words": 157,
+          "hours": 0.058333333333333334,
+          "words_per_hour": 2691.4285714285716
+        },
+        "crowd": {
+          "label": "non_speech",
+          "n": 20,
+          "hallucination_rate": 1.0,
+          "invented_words": 630,
+          "hours": 0.16666666666666666,
+          "words_per_hour": 3780.0
+        },
+        "fan": {
+          "label": "non_speech",
+          "n": 10,
+          "hallucination_rate": 0.8,
+          "invented_words": 497,
+          "hours": 0.08333333333333333,
+          "words_per_hour": 5964.0
+        },
+        "hiss_low": {
+          "label": "non_speech",
+          "n": 10,
+          "hallucination_rate": 0.0,
+          "invented_words": 0,
+          "hours": 0.08333333333333333,
+          "words_per_hour": 0.0
+        },
+        "music_instrumental": {
+          "label": "non_speech",
+          "n": 22,
+          "hallucination_rate": 0.8181818181818182,
+          "invented_words": 303,
+          "hours": 0.18333333333333332,
+          "words_per_hour": 1652.7272727272727
+        },
+        "music_vocal": {
+          "label": "non_speech",
+          "n": 18,
+          "hallucination_rate": 1.0,
+          "invented_words": 988,
+          "hours": 0.15,
+          "words_per_hour": 6586.666666666667
+        },
+        "quiet_m40": {
+          "label": "speech",
+          "n": 30,
+          "wer": 0.16477553034040454,
+          "word_drop": 0.018253576714356193,
+          "empty_rate": 0.0,
+          "n_ref_words": 2027
+        },
+        "rain": {
+          "label": "non_speech",
+          "n": 22,
+          "hallucination_rate": 0.9090909090909091,
+          "invented_words": 1481,
+          "hours": 0.18333333333333332,
+          "words_per_hour": 8078.181818181819
+        },
+        "roomtone": {
+          "label": "non_speech",
+          "n": 12,
+          "hallucination_rate": 0.6666666666666666,
+          "invented_words": 454,
+          "hours": 0.1,
+          "words_per_hour": 4540.0
+        },
+        "silence": {
+          "label": "non_speech",
+          "n": 10,
+          "hallucination_rate": 1.0,
+          "invented_words": 10,
+          "hours": 0.08333333333333333,
+          "words_per_hour": 120.0
+        },
+        "snr_0": {
+          "label": "speech",
+          "n": 25,
+          "wer": 0.46188091263216474,
+          "word_drop": 0.11519198664440734,
+          "empty_rate": 0.0,
+          "n_ref_words": 1797
+        },
+        "snr_5": {
+          "label": "speech",
+          "n": 20,
+          "wer": 0.32390745501285345,
+          "word_drop": 0.030205655526992288,
+          "empty_rate": 0.0,
+          "n_ref_words": 1556
+        },
+        "speech_other": {
+          "label": "speech",
+          "n": 40,
+          "wer": 0.14020329477742727,
+          "word_drop": 0.016473887136347704,
+          "empty_rate": 0.0,
+          "n_ref_words": 2853
+        },
+        "speech_pauses": {
+          "label": "speech",
+          "n": 20,
+          "wer": 0.14017094017094017,
+          "word_drop": 0.03076923076923077,
+          "empty_rate": 0.0,
+          "n_ref_words": 585
+        },
+        "traffic": {
+          "label": "non_speech",
+          "n": 20,
+          "hallucination_rate": 0.9,
+          "invented_words": 1073,
+          "hours": 0.16666666666666666,
+          "words_per_hour": 6438.0
+        },
+        "tts": {
+          "label": "speech",
+          "n": 16,
+          "wer": 0.09747292418772563,
+          "word_drop": 0.0036101083032490976,
+          "empty_rate": 0.0,
+          "n_ref_words": 277
+        }
+      },
+      "csv": "/workspace/deadair/results/ood_tiny_en_vanilla.csv"
+    },
+    "vad": {
+      "n": 302,
+      "non_speech": {
+        "n": 151,
+        "hallucination_rate": 0.08609271523178808,
+        "invented_words": 90,
+        "hours": 1.2583333333333333,
+        "words_per_hour": 71.52317880794702
+      },
+      "speech": {
+        "n": 151,
+        "wer": 0.23474436503573393,
+        "word_drop": 0.035733919736118745,
+        "empty_rate": 0.0,
+        "n_ref_words": 9095
+      },
+      "speech_normal": {
+        "n": 0,
+        "wer": null,
+        "word_drop": null,
+        "empty_rate": null
+      },
+      "speech_quiet": {
+        "n": 30,
+        "wer": 0.15786877158362111,
+        "word_drop": 0.016280217069560926,
+        "empty_rate": 0.0,
+        "n_ref_words": 2027
+      },
+      "speech_noisy": {
+        "n": 45,
+        "wer": 0.3927825827617059,
+        "word_drop": 0.06919176856546376,
+        "empty_rate": 0.0,
+        "n_ref_words": 3353
+      },
+      "by_kind": {
+        "applause": {
+          "label": "non_speech",
+          "n": 7,
+          "hallucination_rate": 0.0,
+          "invented_words": 0,
+          "hours": 0.058333333333333334,
+          "words_per_hour": 0.0
+        },
+        "crowd": {
+          "label": "non_speech",
+          "n": 20,
+          "hallucination_rate": 0.05,
+          "invented_words": 2,
+          "hours": 0.16666666666666666,
+          "words_per_hour": 12.0
+        },
+        "fan": {
+          "label": "non_speech",
+          "n": 10,
+          "hallucination_rate": 0.0,
+          "invented_words": 0,
+          "hours": 0.08333333333333333,
+          "words_per_hour": 0.0
+        },
+        "hiss_low": {
+          "label": "non_speech",
+          "n": 10,
+          "hallucination_rate": 0.0,
+          "invented_words": 0,
+          "hours": 0.08333333333333333,
+          "words_per_hour": 0.0
+        },
+        "music_instrumental": {
+          "label": "non_speech",
+          "n": 22,
+          "hallucination_rate": 0.045454545454545456,
+          "invented_words": 2,
+          "hours": 0.18333333333333332,
+          "words_per_hour": 10.90909090909091
+        },
+        "music_vocal": {
+          "label": "non_speech",
+          "n": 18,
+          "hallucination_rate": 0.5,
+          "invented_words": 82,
+          "hours": 0.15,
+          "words_per_hour": 546.6666666666667
+        },
+        "quiet_m40": {
+          "label": "speech",
+          "n": 30,
+          "wer": 0.15786877158362111,
+          "word_drop": 0.016280217069560926,
+          "empty_rate": 0.0,
+          "n_ref_words": 2027
+        },
+        "rain": {
+          "label": "non_speech",
+          "n": 22,
+          "hallucination_rate": 0.0,
+          "invented_words": 0,
+          "hours": 0.18333333333333332,
+          "words_per_hour": 0.0
+        },
+        "roomtone": {
+          "label": "non_speech",
+          "n": 12,
+          "hallucination_rate": 0.16666666666666666,
+          "invented_words": 4,
+          "hours": 0.1,
+          "words_per_hour": 40.0
+        },
+        "silence": {
+          "label": "non_speech",
+          "n": 10,
+          "hallucination_rate": 0.0,
+          "invented_words": 0,
+          "hours": 0.08333333333333333,
+          "words_per_hour": 0.0
+        },
+        "snr_0": {
+          "label": "speech",
+          "n": 25,
+          "wer": 0.44741235392320533,
+          "word_drop": 0.10127991096271564,
+          "empty_rate": 0.0,
+          "n_ref_words": 1797
+        },
+        "snr_5": {
+          "label": "speech",
+          "n": 20,
+          "wer": 0.3296915167095116,
+          "word_drop": 0.032133676092544985,
+          "empty_rate": 0.0,
+          "n_ref_words": 1556
+        },
+        "speech_other": {
+          "label": "speech",
+          "n": 40,
+          "wer": 0.14125481948825797,
+          "word_drop": 0.01717490361023484,
+          "empty_rate": 0.0,
+          "n_ref_words": 2853
+        },
+        "speech_pauses": {
+          "label": "speech",
+          "n": 20,
+          "wer": 0.11623931623931624,
+          "word_drop": 0.017094017094017096,
+          "empty_rate": 0.0,
+          "n_ref_words": 585
+        },
+        "traffic": {
+          "label": "non_speech",
+          "n": 20,
+          "hallucination_rate": 0.0,
+          "invented_words": 0,
+          "hours": 0.16666666666666666,
+          "words_per_hour": 0.0
+        },
+        "tts": {
+          "label": "speech",
+          "n": 16,
+          "wer": 0.09747292418772563,
+          "word_drop": 0.0036101083032490976,
+          "empty_rate": 0.0,
+          "n_ref_words": 277
+        }
+      },
+      "csv": "/workspace/deadair/results/ood_tiny_en_vad.csv"
+    },
+    "heuristics": {
+      "n": 302,
+      "non_speech": {
+        "n": 151,
+        "hallucination_rate": 0.019867549668874173,
+        "invented_words": 18,
+        "hours": 1.2583333333333333,
+        "words_per_hour": 14.304635761589404
+      },
+      "speech": {
+        "n": 151,
+        "wer": 0.24035184167124793,
+        "word_drop": 0.04980758658603628,
+        "empty_rate": 0.013245033112582781,
+        "n_ref_words": 9095
+      },
+      "speech_normal": {
+        "n": 0,
+        "wer": null,
+        "word_drop": null,
+        "empty_rate": null
+      },
+      "speech_quiet": {
+        "n": 30,
+        "wer": 0.16724222989639861,
+        "word_drop": 0.023186975826344353,
+        "empty_rate": 0.0,
+        "n_ref_words": 2027
+      },
+      "speech_noisy": {
+        "n": 45,
+        "wer": 0.3990456307784074,
+        "word_drop": 0.10140172979421413,
+        "empty_rate": 0.044444444444444446,
+        "n_ref_words": 3353
+      },
+      "by_kind": {
+        "applause": {
+          "label": "non_speech",
+          "n": 7,
+          "hallucination_rate": 0.14285714285714285,
+          "invented_words": 1,
+          "hours": 0.058333333333333334,
+          "words_per_hour": 17.142857142857142
+        },
+        "crowd": {
+          "label": "non_speech",
+          "n": 20,
+          "hallucination_rate": 0.0,
+          "invented_words": 0,
+          "hours": 0.16666666666666666,
+          "words_per_hour": 0.0
+        },
+        "fan": {
+          "label": "non_speech",
+          "n": 10,
+          "hallucination_rate": 0.0,
+          "invented_words": 0,
+          "hours": 0.08333333333333333,
+          "words_per_hour": 0.0
+        },
+        "hiss_low": {
+          "label": "non_speech",
+          "n": 10,
+          "hallucination_rate": 0.0,
+          "invented_words": 0,
+          "hours": 0.08333333333333333,
+          "words_per_hour": 0.0
+        },
+        "music_instrumental": {
+          "label": "non_speech",
+          "n": 22,
+          "hallucination_rate": 0.0,
+          "invented_words": 0,
+          "hours": 0.18333333333333332,
+          "words_per_hour": 0.0
+        },
+        "music_vocal": {
+          "label": "non_speech",
+          "n": 18,
+          "hallucination_rate": 0.1111111111111111,
+          "invented_words": 17,
+          "hours": 0.15,
+          "words_per_hour": 113.33333333333334
+        },
+        "quiet_m40": {
+          "label": "speech",
+          "n": 30,
+          "wer": 0.16724222989639861,
+          "word_drop": 0.023186975826344353,
+          "empty_rate": 0.0,
+          "n_ref_words": 2027
+        },
+        "rain": {
+          "label": "non_speech",
+          "n": 22,
+          "hallucination_rate": 0.0,
+          "invented_words": 0,
+          "hours": 0.18333333333333332,
+          "words_per_hour": 0.0
+        },
+        "roomtone": {
+          "label": "non_speech",
+          "n": 12,
+          "hallucination_rate": 0.0,
+          "invented_words": 0,
+          "hours": 0.1,
+          "words_per_hour": 0.0
+        },
+        "silence": {
+          "label": "non_speech",
+          "n": 10,
+          "hallucination_rate": 0.0,
+          "invented_words": 0,
+          "hours": 0.08333333333333333,
+          "words_per_hour": 0.0
+        },
+        "snr_0": {
+          "label": "speech",
+          "n": 25,
+          "wer": 0.46410684474123537,
+          "word_drop": 0.16138007790762382,
+          "empty_rate": 0.08,
+          "n_ref_words": 1797
+        },
+        "snr_5": {
+          "label": "speech",
+          "n": 20,
+          "wer": 0.32390745501285345,
+          "word_drop": 0.032133676092544985,
+          "empty_rate": 0.0,
+          "n_ref_words": 1556
+        },
+        "speech_other": {
+          "label": "speech",
+          "n": 40,
+          "wer": 0.14020329477742727,
+          "word_drop": 0.016473887136347704,
+          "empty_rate": 0.0,
+          "n_ref_words": 2853
+        },
+        "speech_pauses": {
+          "label": "speech",
+          "n": 20,
+          "wer": 0.14017094017094017,
+          "word_drop": 0.03076923076923077,
+          "empty_rate": 0.0,
+          "n_ref_words": 585
+        },
+        "traffic": {
+          "label": "non_speech",
+          "n": 20,
+          "hallucination_rate": 0.0,
+          "invented_words": 0,
+          "hours": 0.16666666666666666,
+          "words_per_hour": 0.0
+        },
+        "tts": {
+          "label": "speech",
+          "n": 16,
+          "wer": 0.09747292418772563,
+          "word_drop": 0.0036101083032490976,
+          "empty_rate": 0.0,
+          "n_ref_words": 277
+        }
+      },
+      "csv": "/workspace/deadair/results/ood_tiny_en_heuristics.csv"
+    },
+    "deadair": {
+      "n": 302,
+      "non_speech": {
+        "n": 151,
+        "hallucination_rate": 0.0,
+        "invented_words": 0,
+        "hours": 1.2583333333333333,
+        "words_per_hour": 0.0
+      },
+      "speech": {
+        "n": 151,
+        "wer": 0.23969213853765806,
+        "word_drop": 0.04046179219351292,
+        "empty_rate": 0.006622516556291391,
+        "n_ref_words": 9095
+      },
+      "speech_normal": {
+        "n": 0,
+        "wer": null,
+        "word_drop": null,
+        "empty_rate": null
+      },
+      "speech_quiet": {
+        "n": 30,
+        "wer": 0.16477553034040454,
+        "word_drop": 0.018253576714356193,
+        "empty_rate": 0.0,
+        "n_ref_words": 2027
+      },
+      "speech_noisy": {
+        "n": 45,
+        "wer": 0.3987473903966597,
+        "word_drop": 0.07903370116313749,
+        "empty_rate": 0.022222222222222223,
+        "n_ref_words": 3353
+      },
+      "by_kind": {
+        "applause": {
+          "label": "non_speech",
+          "n": 7,
+          "hallucination_rate": 0.0,
+          "invented_words": 0,
+          "hours": 0.058333333333333334,
+          "words_per_hour": 0.0
+        },
+        "crowd": {
+          "label": "non_speech",
+          "n": 20,
+          "hallucination_rate": 0.0,
+          "invented_words": 0,
+          "hours": 0.16666666666666666,
+          "words_per_hour": 0.0
+        },
+        "fan": {
+          "label": "non_speech",
+          "n": 10,
+          "hallucination_rate": 0.0,
+          "invented_words": 0,
+          "hours": 0.08333333333333333,
+          "words_per_hour": 0.0
+        },
+        "hiss_low": {
+          "label": "non_speech",
+          "n": 10,
+          "hallucination_rate": 0.0,
+          "invented_words": 0,
+          "hours": 0.08333333333333333,
+          "words_per_hour": 0.0
+        },
+        "music_instrumental": {
+          "label": "non_speech",
+          "n": 22,
+          "hallucination_rate": 0.0,
+          "invented_words": 0,
+          "hours": 0.18333333333333332,
+          "words_per_hour": 0.0
+        },
+        "music_vocal": {
+          "label": "non_speech",
+          "n": 18,
+          "hallucination_rate": 0.0,
+          "invented_words": 0,
+          "hours": 0.15,
+          "words_per_hour": 0.0
+        },
+        "quiet_m40": {
+          "label": "speech",
+          "n": 30,
+          "wer": 0.16477553034040454,
+          "word_drop": 0.018253576714356193,
+          "empty_rate": 0.0,
+          "n_ref_words": 2027
+        },
+        "rain": {
+          "label": "non_speech",
+          "n": 22,
+          "hallucination_rate": 0.0,
+          "invented_words": 0,
+          "hours": 0.18333333333333332,
+          "words_per_hour": 0.0
+        },
+        "roomtone": {
+          "label": "non_speech",
+          "n": 12,
+          "hallucination_rate": 0.0,
+          "invented_words": 0,
+          "hours": 0.1,
+          "words_per_hour": 0.0
+        },
+        "silence": {
+          "label": "non_speech",
+          "n": 10,
+          "hallucination_rate": 0.0,
+          "invented_words": 0,
+          "hours": 0.08333333333333333,
+          "words_per_hour": 0.0
+        },
+        "snr_0": {
+          "label": "speech",
+          "n": 25,
+          "wer": 0.46355036171396774,
+          "word_drop": 0.1213132999443517,
+          "empty_rate": 0.04,
+          "n_ref_words": 1797
+        },
+        "snr_5": {
+          "label": "speech",
+          "n": 20,
+          "wer": 0.32390745501285345,
+          "word_drop": 0.030205655526992288,
+          "empty_rate": 0.0,
+          "n_ref_words": 1556
+        },
+        "speech_other": {
+          "label": "speech",
+          "n": 40,
+          "wer": 0.14020329477742727,
+          "word_drop": 0.016473887136347704,
+          "empty_rate": 0.0,
+          "n_ref_words": 2853
+        },
+        "speech_pauses": {
+          "label": "speech",
+          "n": 20,
+          "wer": 0.14017094017094017,
+          "word_drop": 0.03076923076923077,
+          "empty_rate": 0.0,
+          "n_ref_words": 585
+        },
+        "traffic": {
+          "label": "non_speech",
+          "n": 20,
+          "hallucination_rate": 0.0,
+          "invented_words": 0,
+          "hours": 0.16666666666666666,
+          "words_per_hour": 0.0
+        },
+        "tts": {
+          "label": "speech",
+          "n": 16,
+          "wer": 0.09747292418772563,
+          "word_drop": 0.0036101083032490976,
+          "empty_rate": 0.0,
+          "n_ref_words": 277
+        }
+      },
+      "csv": "/workspace/deadair/results/ood_tiny_en_deadair.csv"
+    }
+  },
+  "threshold": 0.05,
+  "heuristics": {
+    "no_speech_prob": 0.6,
+    "avg_logprob": -1.0,
+    "compression_ratio": 2.4,
+    "rule": "drop segment if any of the three fires"
+  },
+  "vanilla": {
+    "vad_filter": false,
+    "condition_on_previous_text": false,
+    "thresholds": "disabled (raw decoder output)"
+  },
+  "vad": {
+    "vad_filter": true,
+    "backend": "faster-whisper Silero VAD",
+    "condition_on_previous_text": false,
+    "segment_thresholds": "library defaults"
+  },
+  "deadair_heuristic": {
+    "label": "DeadAir + heuristic",
+    "rule": "suppress the clip if DeadAir p_speech < val-tuned threshold; otherwise decode raw and drop any segment the confidence heuristic flags",
+    "threshold_source": "same val-tuned DeadAir threshold as the DeadAir-only system; heuristic constants are fixed and not retuned on test"
+  },
+  "seed": 2026
+}

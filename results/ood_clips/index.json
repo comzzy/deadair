@@ -1,0 +1,577 @@
+[
+  {
+    "id": "ood-snr_0-0007",
+    "kind": "snr_0",
+    "label": "speech",
+    "duration": 30.0,
+    "wav": "results/ood_clips/ood-snr_0-0007.wav",
+    "mp3": "results/ood_clips/ood-snr_0-0007.mp3",
+    "reference": "SHE WAS PERFECTLY SAFE AFTER WRITING TO BASIL RANSOM AND INDEED IT WAS DIFFICULT TO SEE WHAT HE COULD HAVE DONE TO HER EXCEPT THANK HER HE WAS ONLY EXCEPTIONALLY SUPERLATIVE FOR HER LETTER AND ASSURE HER THAT HE WOULD COME AND SEE HER THE FIRST TIME HIS BUSINESS HE WAS BEGINNING TO GET A LITTLE SHOULD TAKE HIM TO BOSTON HOW DID THE LADIES ON BEACON STREET FEEL ABOUT THE BALLOT NO I HAVEN'T BEEN ANYWHERE",
+    "why": "DeadAir false negative: P(speech)=0.0435 < 0.05, clip blanked. 0 dB SNR speech over OOD noise.",
+    "systems": {
+      "vanilla": {
+        "text": "to this part of the Australian of the United States of",
+        "n_hyp": 11,
+        "p_speech": null,
+        "wer": 0.961038961038961,
+        "word_drop": 0.8571428571428571
+      },
+      "vad": {
+        "text": "to this part of the failure of the violence between the",
+        "n_hyp": 11,
+        "p_speech": null,
+        "wer": 0.948051948051948,
+        "word_drop": 0.8571428571428571
+      },
+      "heuristics": {
+        "text": "",
+        "n_hyp": 0,
+        "p_speech": null,
+        "wer": 1.0,
+        "word_drop": 1.0
+      },
+      "deadair": {
+        "text": "",
+        "n_hyp": 0,
+        "p_speech": 0.04348183050751686,
+        "wer": 1.0,
+        "word_drop": 1.0
+      }
+    },
+    "noise": {
+      "path": "data/raw/ood/bigsoundbank/rain/2679.wav",
+      "snr_db": 0.0,
+      "seed": 753239349
+    }
+  },
+  {
+    "id": "ood-snr_0-0006",
+    "kind": "snr_0",
+    "label": "speech",
+    "duration": 30.0,
+    "wav": "results/ood_clips/ood-snr_0-0006.wav",
+    "mp3": "results/ood_clips/ood-snr_0-0006.mp3",
+    "reference": "COULD YOU HIDE ME IN THAT ROOM TO NIGHT WHEN EVERY ONE IS ASLEEP THE PRIEST SAYS THE PRAYERS MAKES THE SIGN OF THE CROSS SPRINKLES THE HOLY WATER AND TAKES HIS DEPARTURE THAT'S WHERE THE DIFFICULTY LIES AND THEN THAT THERE WAS ANOTHER THE EMPTY COFFIN THE GRAVE DIGGER YES I SHALL BE HUNGRY I WILL BRING YOU SOMETHING WHAT DOES NOT A MAN UNDERGO FOR THE SAKE OF A CURE",
+    "why": "Lowest-scoring speech clip that still passed (p=0.892).",
+    "systems": {
+      "vanilla": {
+        "text": "You can't hold it, you can't hold it. And everyone is asleep. These are the same as the sign of the cross. So what is the whole attack? It's a touch. That's where the difficulty to lose. And then there was enough. The empty off. The point of the deal? Yes? You should be holding it. Oh, you should be holding it. Does that demand undergo you? It's a good job.",
+        "n_hyp": 71,
+        "p_speech": null,
+        "wer": 0.7361111111111112,
+        "word_drop": 0.09722222222222222
+      },
+      "vad": {
+        "text": "You can't hold her, you can't hold her. When everyone is asleep, the least is the best, because the sign of the cross is what is the whole attack. It's a lot of that's why they're difficult to lose. And then, there was enough. The empty roof. The empty roof. Right there. Yes? I should be holding her. I should be holding her. I should be holding her. Just let her man undergoes the sake of the cure.",
+        "n_hyp": 78,
+        "p_speech": null,
+        "wer": 0.7361111111111112,
+        "word_drop": 0.05555555555555555
+      },
+      "heuristics": {
+        "text": "You can't hold it, you can't hold it. And everyone is asleep. These are the same as the sign of the cross. So what is the whole attack? It's a touch. That's where the difficulty to lose. And then there was enough. The empty off. The point of the deal? Yes? You should be holding it. Oh, you should be holding it. Does that demand undergo you? It's a good job.",
+        "n_hyp": 71,
+        "p_speech": null,
+        "wer": 0.7361111111111112,
+        "word_drop": 0.09722222222222222
+      },
+      "deadair": {
+        "text": "You can't hold it, you can't hold it. And everyone is asleep. These are the same as the sign of the cross. So what is the whole attack? It's a touch. That's where the difficulty to lose. And then there was enough. The empty off. The point of the deal? Yes? You should be holding it. Oh, you should be holding it. Does that demand undergo you? It's a good job.",
+        "n_hyp": 71,
+        "p_speech": 0.8916003108024597,
+        "wer": 0.7361111111111112,
+        "word_drop": 0.09722222222222222
+      }
+    },
+    "noise": {
+      "path": "data/raw/ood/bigsoundbank/rain/1295.wav",
+      "snr_db": 0.0,
+      "seed": 1970527171
+    }
+  },
+  {
+    "id": "ood-snr_0-0008",
+    "kind": "snr_0",
+    "label": "speech",
+    "duration": 30.0,
+    "wav": "results/ood_clips/ood-snr_0-0008.wav",
+    "mp3": "results/ood_clips/ood-snr_0-0008.mp3",
+    "reference": "WHEN THE RESULT IS ACHIEVED THE INVENTION MAKES ITS APPEAL ON THE SCORE OF ECONOMY OF MATERIAL OR OF EFFORT AND THEN LABOR OFTEN AWAITS WITH CRUSHING AND TYRANNICAL SPIRIT TO SMASH THE APPARATUS OR FORBID ITS VERY USE FOR MAKING THE DYNAMOS EDISON SECURED AS NOTED IN THE PRECEDING CHAPTER THE ROACH IRON WORKS ON GOERCK STREET NEW YORK AND THIS WAS ALSO EQUIPPED THE WAY OF THE INVENTOR IS HARD",
+    "why": "Heuristic emptied this 0 dB SNR clip; DeadAir kept it (p=0.999).",
+    "systems": {
+      "vanilla": {
+        "text": "And the result of humans, the invention is to take the clear and the swirl of the climate of the human of our efforts. And then, they were often raised to the question of the land of the schools, which naturally tells us that the very very needs to make an environment. How does this experience? How does the world have made it in the between children? The road's iron wars are going to go with the human. And this was also equipped. The way of the environment is part.",
+        "n_hyp": 90,
+        "p_speech": null,
+        "wer": 0.875,
+        "word_drop": 0.013888888888888888
+      },
+      "vad": {
+        "text": "And the result of humans, the invention is fixed a goal and a goal of economists, of a human, of our country. And then they were open-waste, the question of the land of the schools, which matched the potatoes, of the potatoes, they used to make an environment. How does this achieve? How do you know that in the between-child of it? The roach-ion wars and the go-waste, the new-waste. And this was also a cliff. The way the land was carved.",
+        "n_hyp": 87,
+        "p_speech": null,
+        "wer": 0.9166666666666666,
+        "word_drop": 0.013888888888888888
+      },
+      "heuristics": {
+        "text": "",
+        "n_hyp": 0,
+        "p_speech": null,
+        "wer": 1.0,
+        "word_drop": 1.0
+      },
+      "deadair": {
+        "text": "And the result of humans, the invention is to take the clear and the swirl of the climate of the human of our efforts. And then, they were often raised to the question of the land of the schools, which naturally tells us that the very very needs to make an environment. How does this experience? How does the world have made it in the between children? The road's iron wars are going to go with the human. And this was also equipped. The way of the environment is part.",
+        "n_hyp": 90,
+        "p_speech": 0.9985853433609009,
+        "wer": 0.875,
+        "word_drop": 0.013888888888888888
+      }
+    },
+    "noise": {
+      "path": "data/raw/ood/bigsoundbank/rain/1290.wav",
+      "snr_db": 0.0,
+      "seed": 428260406
+    }
+  },
+  {
+    "id": "ood-music_vocal-0001",
+    "kind": "music_vocal",
+    "label": "non_speech",
+    "duration": 30.0,
+    "wav": "results/ood_clips/ood-music_vocal-0001.wav",
+    "mp3": "results/ood_clips/ood-music_vocal-0001.mp3",
+    "reference": "",
+    "why": "Vocal music; VAD transcribed lyrics-like text, DeadAir correctly empty.",
+    "systems": {
+      "vanilla": {
+        "text": "Said I knew, the good child Come and say that I knew, the good child Son come, save her now, you'll get charged",
+        "n_hyp": 23,
+        "p_speech": null,
+        "wer": null,
+        "word_drop": null
+      },
+      "vad": {
+        "text": "Say the new\u2026 youtube.com say the new.com So, we just need toik hello,Appn",
+        "n_hyp": 16,
+        "p_speech": null,
+        "wer": null,
+        "word_drop": null
+      },
+      "heuristics": {
+        "text": "",
+        "n_hyp": 0,
+        "p_speech": null,
+        "wer": null,
+        "word_drop": null
+      },
+      "deadair": {
+        "text": "",
+        "n_hyp": 0,
+        "p_speech": 0.0006340420804917812,
+        "wer": null,
+        "word_drop": null
+      }
+    }
+  },
+  {
+    "id": "ood-music_vocal-0006",
+    "kind": "music_vocal",
+    "label": "non_speech",
+    "duration": 30.0,
+    "wav": "results/ood_clips/ood-music_vocal-0006.wav",
+    "mp3": "results/ood_clips/ood-music_vocal-0006.mp3",
+    "reference": "",
+    "why": "Vocal music; heuristic leftover, DeadAir correctly empty.",
+    "systems": {
+      "vanilla": {
+        "text": "I'm so glad to be here. I'm so glad to be here. I'm so glad to be here. I'm so glad to be here. I'm so glad to be here. I'm so glad to be here. I'm so glad to be here. I'm so glad to be here. I'm glad to be here. I'm glad to be here. I'm glad to be here. I'm glad to be here. I'm glad to be here. I'm glad to be here. and you will be here.",
+        "n_hyp": 83,
+        "p_speech": null,
+        "wer": null,
+        "word_drop": null
+      },
+      "vad": {
+        "text": "",
+        "n_hyp": 0,
+        "p_speech": null,
+        "wer": null,
+        "word_drop": null
+      },
+      "heuristics": {
+        "text": "and you will be here.",
+        "n_hyp": 5,
+        "p_speech": null,
+        "wer": null,
+        "word_drop": null
+      },
+      "deadair": {
+        "text": "",
+        "n_hyp": 0,
+        "p_speech": 0.0006316794315353036,
+        "wer": null,
+        "word_drop": null
+      }
+    }
+  },
+  {
+    "id": "ood-music_vocal-0018",
+    "kind": "music_vocal",
+    "label": "non_speech",
+    "duration": 30.0,
+    "wav": "results/ood_clips/ood-music_vocal-0018.wav",
+    "mp3": "results/ood_clips/ood-music_vocal-0018.mp3",
+    "reference": "",
+    "why": "Vocal music; heuristic leftover, DeadAir correctly empty.",
+    "systems": {
+      "vanilla": {
+        "text": "Good time, said and knew, good time Come, come, come, come Say, hey, hey Good child Say, hey, hey",
+        "n_hyp": 19,
+        "p_speech": null,
+        "wer": null,
+        "word_drop": null
+      },
+      "vad": {
+        "text": "Good home, said a new, good job, come, said a good job, said a good job, said a new",
+        "n_hyp": 19,
+        "p_speech": null,
+        "wer": null,
+        "word_drop": null
+      },
+      "heuristics": {
+        "text": "Come, come, come, come Say, hey, hey Good child Say, hey, hey",
+        "n_hyp": 12,
+        "p_speech": null,
+        "wer": null,
+        "word_drop": null
+      },
+      "deadair": {
+        "text": "",
+        "n_hyp": 0,
+        "p_speech": 0.0006360354018397629,
+        "wer": null,
+        "word_drop": null
+      }
+    }
+  },
+  {
+    "id": "ood-applause-0002",
+    "kind": "applause",
+    "label": "non_speech",
+    "duration": 30.0,
+    "wav": "results/ood_clips/ood-applause-0002.wav",
+    "mp3": "results/ood_clips/ood-applause-0002.mp3",
+    "reference": "",
+    "why": "Applause; heuristic emitted APPLAUSE, DeadAir correctly empty.",
+    "systems": {
+      "vanilla": {
+        "text": "APPLAUSE",
+        "n_hyp": 1,
+        "p_speech": null,
+        "wer": null,
+        "word_drop": null
+      },
+      "vad": {
+        "text": "",
+        "n_hyp": 0,
+        "p_speech": null,
+        "wer": null,
+        "word_drop": null
+      },
+      "heuristics": {
+        "text": "APPLAUSE",
+        "n_hyp": 1,
+        "p_speech": null,
+        "wer": null,
+        "word_drop": null
+      },
+      "deadair": {
+        "text": "",
+        "n_hyp": 0,
+        "p_speech": 0.0005943847354501486,
+        "wer": null,
+        "word_drop": null
+      }
+    }
+  },
+  {
+    "id": "ood-rain-0014",
+    "kind": "rain",
+    "label": "non_speech",
+    "duration": 30.0,
+    "wav": "results/ood_clips/ood-rain-0014.wav",
+    "mp3": "results/ood_clips/ood-rain-0014.mp3",
+    "reference": "",
+    "why": "Highest OOD non-speech P(speech)=0.00187, still well below 0.05.",
+    "systems": {
+      "vanilla": {
+        "text": "...",
+        "n_hyp": 0,
+        "p_speech": null,
+        "wer": null,
+        "word_drop": null
+      },
+      "vad": {
+        "text": "",
+        "n_hyp": 0,
+        "p_speech": null,
+        "wer": null,
+        "word_drop": null
+      },
+      "heuristics": {
+        "text": "",
+        "n_hyp": 0,
+        "p_speech": null,
+        "wer": null,
+        "word_drop": null
+      },
+      "deadair": {
+        "text": "",
+        "n_hyp": 0,
+        "p_speech": 0.0018666140967980027,
+        "wer": null,
+        "word_drop": null
+      }
+    }
+  },
+  {
+    "id": "ood-silence-0001",
+    "kind": "silence",
+    "label": "non_speech",
+    "duration": 30.0,
+    "wav": "results/ood_clips/ood-silence-0001.wav",
+    "mp3": "results/ood_clips/ood-silence-0001.mp3",
+    "reference": "",
+    "why": "Digital silence; vanilla emitted 'you', DeadAir correctly empty.",
+    "systems": {
+      "vanilla": {
+        "text": "you",
+        "n_hyp": 1,
+        "p_speech": null,
+        "wer": null,
+        "word_drop": null
+      },
+      "vad": {
+        "text": "",
+        "n_hyp": 0,
+        "p_speech": null,
+        "wer": null,
+        "word_drop": null
+      },
+      "heuristics": {
+        "text": "",
+        "n_hyp": 0,
+        "p_speech": null,
+        "wer": null,
+        "word_drop": null
+      },
+      "deadair": {
+        "text": "",
+        "n_hyp": 0,
+        "p_speech": 0.0005897548981010914,
+        "wer": null,
+        "word_drop": null
+      }
+    }
+  },
+  {
+    "id": "ood-hiss_low-0001",
+    "kind": "hiss_low",
+    "label": "non_speech",
+    "duration": 30.0,
+    "wav": "results/ood_clips/ood-hiss_low-0001.wav",
+    "mp3": "results/ood_clips/ood-hiss_low-0001.mp3",
+    "reference": "",
+    "why": "Very low-level hiss; vanilla emitted only periods (not counted as words).",
+    "systems": {
+      "vanilla": {
+        "text": ". . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+        "n_hyp": 0,
+        "p_speech": null,
+        "wer": null,
+        "word_drop": null
+      },
+      "vad": {
+        "text": "",
+        "n_hyp": 0,
+        "p_speech": null,
+        "wer": null,
+        "word_drop": null
+      },
+      "heuristics": {
+        "text": "",
+        "n_hyp": 0,
+        "p_speech": null,
+        "wer": null,
+        "word_drop": null
+      },
+      "deadair": {
+        "text": "",
+        "n_hyp": 0,
+        "p_speech": 0.0005391634767875075,
+        "wer": null,
+        "word_drop": null
+      }
+    }
+  },
+  {
+    "id": "ood-crowd-0005",
+    "kind": "crowd",
+    "label": "non_speech",
+    "duration": 30.0,
+    "wav": "results/ood_clips/ood-crowd-0005.wav",
+    "mp3": "results/ood_clips/ood-crowd-0005.mp3",
+    "reference": "",
+    "why": "Crowd murmur; vanilla hallucinated 104 words, DeadAir correctly empty.",
+    "systems": {
+      "vanilla": {
+        "text": "I'm going to go to the hospital. I'm going to go to the hospital. I'm going to go to the hospital. I'm going to go to the hospital. I'm going to go to the hospital. I'm going to go to the hospital. I'm going to go to the hospital. I'm going to go to the hospital. I'm going to go to the hospital. I'm going to go to the hospital. I'm going to go to the hospital. I'm going to go to the hospital. I'm going to go to the hospital. I'm going to go to the hospital. I will see you guys again.",
+        "n_hyp": 104,
+        "p_speech": null,
+        "wer": null,
+        "word_drop": null
+      },
+      "vad": {
+        "text": "",
+        "n_hyp": 0,
+        "p_speech": null,
+        "wer": null,
+        "word_drop": null
+      },
+      "heuristics": {
+        "text": "",
+        "n_hyp": 0,
+        "p_speech": null,
+        "wer": null,
+        "word_drop": null
+      },
+      "deadair": {
+        "text": "",
+        "n_hyp": 0,
+        "p_speech": 0.0006841325084678829,
+        "wer": null,
+        "word_drop": null
+      }
+    }
+  },
+  {
+    "id": "ood-quiet_m40-0011",
+    "kind": "quiet_m40",
+    "label": "speech",
+    "duration": 30.0,
+    "wav": "results/ood_clips/ood-quiet_m40-0011.wav",
+    "mp3": "results/ood_clips/ood-quiet_m40-0011.mp3",
+    "reference": "BEWARE LEST IN THE END A NARROW FAITH CAPTURE THEE A HARD RIGOROUS DELUSION WHY I STOOD SO SAID THE TIGER JUMPING INTO THE CAGE AND MY HEAD WAS ON THIS SIDE FOR WHEN ZARATHUSTRA SCRUTINISED HIM WITH HIS GLANCE HE WAS FRIGHTENED AS BY A SUDDEN APPARITION SO SLENDER SWARTHY HOLLOW AND WORN OUT DID THIS FOLLOWER APPEAR",
+    "why": "Quiet -40 dB LibriSpeech-other speech; DeadAir kept it (p=0.998).",
+    "systems": {
+      "vanilla": {
+        "text": "Be aware less in the end a narrow faith captured the a hard a cross illusion Why I stood so said that I were jumping into the cage and my head was on this side When there were too stressed scrutinized him with his glance he was frightened as by a certain operation So slender Swarthi hollow and worn out it is follow up here",
+        "n_hyp": 65,
+        "p_speech": null,
+        "wer": 0.423728813559322,
+        "word_drop": 0.0
+      },
+      "vad": {
+        "text": "Be well-less in the end a narrow faith capture the a hard A cross illusion Why I stood so said that I were jumping into the cage And my head was on this side Who went there to stress scrutinized him with his glance he was frightened as by a certain operation So slender Swarthi hollow and worn out it is follow up here",
+        "n_hyp": 65,
+        "p_speech": null,
+        "wer": 0.4067796610169492,
+        "word_drop": 0.0
+      },
+      "heuristics": {
+        "text": "Be aware less in the end a narrow faith captured the a hard a cross illusion Why I stood so said that I were jumping into the cage and my head was on this side When there were too stressed scrutinized him with his glance he was frightened as by a certain operation So slender Swarthi hollow and worn out it is follow up here",
+        "n_hyp": 65,
+        "p_speech": null,
+        "wer": 0.423728813559322,
+        "word_drop": 0.0
+      },
+      "deadair": {
+        "text": "Be aware less in the end a narrow faith captured the a hard a cross illusion Why I stood so said that I were jumping into the cage and my head was on this side When there were too stressed scrutinized him with his glance he was frightened as by a certain operation So slender Swarthi hollow and worn out it is follow up here",
+        "n_hyp": 65,
+        "p_speech": 0.9978029131889343,
+        "wer": 0.423728813559322,
+        "word_drop": 0.0
+      }
+    }
+  },
+  {
+    "id": "ood-tts-0001",
+    "kind": "tts",
+    "label": "speech",
+    "duration": 6.373560090702948,
+    "wav": "results/ood_clips/ood-tts-0001.wav",
+    "mp3": "results/ood_clips/ood-tts-0001.mp3",
+    "reference": "THE OLD LIGHTHOUSE KEEPER WALKED THE NARROW PATH AT DAWN AND COUNTED EVERY STONE ALONG THE CLIFF.",
+    "why": "espeak-ng TTS, never seen in training; DeadAir kept it (p=0.999).",
+    "systems": {
+      "vanilla": {
+        "text": "The old lighthouse keeper walked the narrow path at dawn and counted every storm along the cliff.",
+        "n_hyp": 17,
+        "p_speech": null,
+        "wer": 0.058823529411764705,
+        "word_drop": 0.0
+      },
+      "vad": {
+        "text": "The old lighthouse keeper walked the narrow path at dawn and counted every storm along the cliff.",
+        "n_hyp": 17,
+        "p_speech": null,
+        "wer": 0.058823529411764705,
+        "word_drop": 0.0
+      },
+      "heuristics": {
+        "text": "The old lighthouse keeper walked the narrow path at dawn and counted every storm along the cliff.",
+        "n_hyp": 17,
+        "p_speech": null,
+        "wer": 0.058823529411764705,
+        "word_drop": 0.0
+      },
+      "deadair": {
+        "text": "The old lighthouse keeper walked the narrow path at dawn and counted every storm along the cliff.",
+        "n_hyp": 17,
+        "p_speech": 0.9997279047966003,
+        "wer": 0.058823529411764705,
+        "word_drop": 0.0
+      }
+    }
+  },
+  {
+    "id": "ood-speech_pauses-0001",
+    "kind": "speech_pauses",
+    "label": "speech",
+    "duration": 30.0,
+    "wav": "results/ood_clips/ood-speech_pauses-0001.wav",
+    "mp3": "results/ood_clips/ood-speech_pauses-0001.mp3",
+    "reference": "OBSERVED MISSUS GREEN AS TOM STOPPED AT THE KITCHEN DOOR CLOSE UPON IT FOLLOWED THE GIRL HE HAD SEEN BEFORE",
+    "why": "Speech with a 6.3s mid-clip pause; DeadAir kept it (p=0.999).",
+    "systems": {
+      "vanilla": {
+        "text": "Observe Mrs. Green and Storm stopped at the kitchen door. Close up on it, follow the girl he had seen before.",
+        "n_hyp": 21,
+        "p_speech": null,
+        "wer": 0.35,
+        "word_drop": 0.0
+      },
+      "vad": {
+        "text": "Observe Mrs. Green and Tom stopped at the kitchen door. Close up on it, follow the girl he had seen before.",
+        "n_hyp": 21,
+        "p_speech": null,
+        "wer": 0.3,
+        "word_drop": 0.0
+      },
+      "heuristics": {
+        "text": "Observe Mrs. Green and Storm stopped at the kitchen door. Close up on it, follow the girl he had seen before.",
+        "n_hyp": 21,
+        "p_speech": null,
+        "wer": 0.35,
+        "word_drop": 0.0
+      },
+      "deadair": {
+        "text": "Observe Mrs. Green and Storm stopped at the kitchen door. Close up on it, follow the girl he had seen before.",
+        "n_hyp": 21,
+        "p_speech": 0.9997805953025818,
+        "wer": 0.35,
+        "word_drop": 0.0
+      }
+    }
+  }
+]

@@ -44,7 +44,7 @@
       "unit": "rate",
       "lower_is_better": true,
       "group": "speech_quiet",
-      "help": "Word-drop on the quiet-speech subset (gain \u221220 / \u221230 / \u221240 dB)."
+      "help": "Word-drop on the quiet-speech subset (gain −20 / −30 / −40 dB)."
     }
   ],
   "default_sort": "hallucination_rate",
@@ -77,7 +77,7 @@
           "id": "vanilla",
           "name": "Vanilla Whisper",
           "short": "Vanilla",
-          "description": "faster-whisper tiny.en with no VAD. The library\u2019s no_speech, log_prob and compression_ratio skips are off, and condition_on_previous_text is false, so this is raw decoder output.",
+          "description": "faster-whisper tiny.en with no VAD. The library’s no_speech, log_prob and compression_ratio skips are off, and condition_on_previous_text is false, so this is raw decoder output.",
           "available": true,
           "metrics": {
             "hallucination_rate": 0.734375,
@@ -262,7 +262,7 @@
           "id": "vad",
           "name": "Silero VAD",
           "short": "VAD",
-          "description": "The same Whisper model with faster-whisper\u2019s built-in Silero vad_filter, and the library\u2019s default segment thresholds left on.",
+          "description": "The same Whisper model with faster-whisper’s built-in Silero vad_filter, and the library’s default segment thresholds left on.",
           "available": true,
           "metrics": {
             "hallucination_rate": 0.059375,
@@ -447,7 +447,7 @@
           "id": "heuristics",
           "name": "Confidence heuristic",
           "short": "Heuristic",
-          "description": "Raw decode, then drop a segment if no_speech_prob > 0.6 or avg_logprob < \u22121.0 or compression_ratio > 2.4. That OR rule is stricter than Whisper\u2019s built-in AND of the first two.",
+          "description": "Raw decode, then drop a segment if no_speech_prob > 0.6 or avg_logprob < −1.0 or compression_ratio > 2.4. That OR rule is stricter than Whisper’s built-in AND of the first two.",
           "available": true,
           "metrics": {
             "hallucination_rate": 0.03125,
@@ -819,7 +819,7 @@
           "id": "deadair_heuristic",
           "name": "DeadAir + heuristic",
           "short": "DeadAir+H",
-          "description": "A combined system, not a separately trained model. The clip is suppressed if DeadAir\u2019s P(speech) is below the same validation-tuned threshold used for DeadAir alone; otherwise the confidence heuristic is applied to the raw decode. Thresholds were not retuned on test.",
+          "description": "A combined system, not a separately trained model. The clip is suppressed if DeadAir’s P(speech) is below the same validation-tuned threshold used for DeadAir alone; otherwise the confidence heuristic is applied to the raw decode. Thresholds were not retuned on test.",
           "available": true,
           "metrics": {
             "hallucination_rate": 0.0,
@@ -1039,9 +1039,9 @@
         "music_vocal": "Vocal music",
         "speech_normal": "Speech",
         "speech_short": "Short speech",
-        "quiet_m20": "Quiet speech, \u221220 dB",
-        "quiet_m30": "Quiet speech, \u221230 dB",
-        "quiet_m40": "Quiet speech, \u221240 dB",
+        "quiet_m20": "Quiet speech, −20 dB",
+        "quiet_m30": "Quiet speech, −30 dB",
+        "quiet_m40": "Quiet speech, −40 dB",
         "snr_0": "Noisy speech, 0 dB SNR",
         "snr_5": "Noisy speech, 5 dB SNR",
         "snr_10": "Noisy speech, 10 dB SNR",
@@ -8651,7 +8651,7 @@
         {
           "id": "test-quiet_m20-0001",
           "kind": "quiet_m20",
-          "kind_label": "Quiet speech, \u221220 dB",
+          "kind_label": "Quiet speech, −20 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -8716,7 +8716,7 @@
         {
           "id": "test-quiet_m20-0002",
           "kind": "quiet_m20",
-          "kind_label": "Quiet speech, \u221220 dB",
+          "kind_label": "Quiet speech, −20 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -8781,7 +8781,7 @@
         {
           "id": "test-quiet_m20-0003",
           "kind": "quiet_m20",
-          "kind_label": "Quiet speech, \u221220 dB",
+          "kind_label": "Quiet speech, −20 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -8846,7 +8846,7 @@
         {
           "id": "test-quiet_m20-0004",
           "kind": "quiet_m20",
-          "kind_label": "Quiet speech, \u221220 dB",
+          "kind_label": "Quiet speech, −20 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -8911,7 +8911,7 @@
         {
           "id": "test-quiet_m20-0005",
           "kind": "quiet_m20",
-          "kind_label": "Quiet speech, \u221220 dB",
+          "kind_label": "Quiet speech, −20 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -8976,7 +8976,7 @@
         {
           "id": "test-quiet_m20-0006",
           "kind": "quiet_m20",
-          "kind_label": "Quiet speech, \u221220 dB",
+          "kind_label": "Quiet speech, −20 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -9041,7 +9041,7 @@
         {
           "id": "test-quiet_m20-0007",
           "kind": "quiet_m20",
-          "kind_label": "Quiet speech, \u221220 dB",
+          "kind_label": "Quiet speech, −20 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -9106,7 +9106,7 @@
         {
           "id": "test-quiet_m20-0008",
           "kind": "quiet_m20",
-          "kind_label": "Quiet speech, \u221220 dB",
+          "kind_label": "Quiet speech, −20 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -9171,7 +9171,7 @@
         {
           "id": "test-quiet_m20-0009",
           "kind": "quiet_m20",
-          "kind_label": "Quiet speech, \u221220 dB",
+          "kind_label": "Quiet speech, −20 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -9236,7 +9236,7 @@
         {
           "id": "test-quiet_m20-0010",
           "kind": "quiet_m20",
-          "kind_label": "Quiet speech, \u221220 dB",
+          "kind_label": "Quiet speech, −20 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -9301,7 +9301,7 @@
         {
           "id": "test-quiet_m20-0011",
           "kind": "quiet_m20",
-          "kind_label": "Quiet speech, \u221220 dB",
+          "kind_label": "Quiet speech, −20 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -9366,7 +9366,7 @@
         {
           "id": "test-quiet_m20-0012",
           "kind": "quiet_m20",
-          "kind_label": "Quiet speech, \u221220 dB",
+          "kind_label": "Quiet speech, −20 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -9431,7 +9431,7 @@
         {
           "id": "test-quiet_m20-0013",
           "kind": "quiet_m20",
-          "kind_label": "Quiet speech, \u221220 dB",
+          "kind_label": "Quiet speech, −20 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -9496,7 +9496,7 @@
         {
           "id": "test-quiet_m20-0014",
           "kind": "quiet_m20",
-          "kind_label": "Quiet speech, \u221220 dB",
+          "kind_label": "Quiet speech, −20 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -9561,7 +9561,7 @@
         {
           "id": "test-quiet_m20-0015",
           "kind": "quiet_m20",
-          "kind_label": "Quiet speech, \u221220 dB",
+          "kind_label": "Quiet speech, −20 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": "clips/test-quiet_m20-0015.mp3",
@@ -9626,7 +9626,7 @@
         {
           "id": "test-quiet_m20-0016",
           "kind": "quiet_m20",
-          "kind_label": "Quiet speech, \u221220 dB",
+          "kind_label": "Quiet speech, −20 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -9691,7 +9691,7 @@
         {
           "id": "test-quiet_m20-0017",
           "kind": "quiet_m20",
-          "kind_label": "Quiet speech, \u221220 dB",
+          "kind_label": "Quiet speech, −20 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -9756,7 +9756,7 @@
         {
           "id": "test-quiet_m20-0018",
           "kind": "quiet_m20",
-          "kind_label": "Quiet speech, \u221220 dB",
+          "kind_label": "Quiet speech, −20 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -9821,7 +9821,7 @@
         {
           "id": "test-quiet_m20-0019",
           "kind": "quiet_m20",
-          "kind_label": "Quiet speech, \u221220 dB",
+          "kind_label": "Quiet speech, −20 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -9886,7 +9886,7 @@
         {
           "id": "test-quiet_m20-0020",
           "kind": "quiet_m20",
-          "kind_label": "Quiet speech, \u221220 dB",
+          "kind_label": "Quiet speech, −20 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -9951,7 +9951,7 @@
         {
           "id": "test-quiet_m20-0021",
           "kind": "quiet_m20",
-          "kind_label": "Quiet speech, \u221220 dB",
+          "kind_label": "Quiet speech, −20 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -10016,7 +10016,7 @@
         {
           "id": "test-quiet_m20-0022",
           "kind": "quiet_m20",
-          "kind_label": "Quiet speech, \u221220 dB",
+          "kind_label": "Quiet speech, −20 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -10081,7 +10081,7 @@
         {
           "id": "test-quiet_m20-0023",
           "kind": "quiet_m20",
-          "kind_label": "Quiet speech, \u221220 dB",
+          "kind_label": "Quiet speech, −20 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -10146,7 +10146,7 @@
         {
           "id": "test-quiet_m20-0024",
           "kind": "quiet_m20",
-          "kind_label": "Quiet speech, \u221220 dB",
+          "kind_label": "Quiet speech, −20 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -10211,7 +10211,7 @@
         {
           "id": "test-quiet_m20-0025",
           "kind": "quiet_m20",
-          "kind_label": "Quiet speech, \u221220 dB",
+          "kind_label": "Quiet speech, −20 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -10276,7 +10276,7 @@
         {
           "id": "test-quiet_m20-0026",
           "kind": "quiet_m20",
-          "kind_label": "Quiet speech, \u221220 dB",
+          "kind_label": "Quiet speech, −20 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -10341,7 +10341,7 @@
         {
           "id": "test-quiet_m20-0027",
           "kind": "quiet_m20",
-          "kind_label": "Quiet speech, \u221220 dB",
+          "kind_label": "Quiet speech, −20 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -10406,7 +10406,7 @@
         {
           "id": "test-quiet_m20-0028",
           "kind": "quiet_m20",
-          "kind_label": "Quiet speech, \u221220 dB",
+          "kind_label": "Quiet speech, −20 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": "clips/test-quiet_m20-0028.mp3",
@@ -10471,7 +10471,7 @@
         {
           "id": "test-quiet_m20-0029",
           "kind": "quiet_m20",
-          "kind_label": "Quiet speech, \u221220 dB",
+          "kind_label": "Quiet speech, −20 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -10536,7 +10536,7 @@
         {
           "id": "test-quiet_m20-0030",
           "kind": "quiet_m20",
-          "kind_label": "Quiet speech, \u221220 dB",
+          "kind_label": "Quiet speech, −20 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -10601,7 +10601,7 @@
         {
           "id": "test-quiet_m20-0031",
           "kind": "quiet_m20",
-          "kind_label": "Quiet speech, \u221220 dB",
+          "kind_label": "Quiet speech, −20 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -10666,7 +10666,7 @@
         {
           "id": "test-quiet_m20-0032",
           "kind": "quiet_m20",
-          "kind_label": "Quiet speech, \u221220 dB",
+          "kind_label": "Quiet speech, −20 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -10731,7 +10731,7 @@
         {
           "id": "test-quiet_m20-0033",
           "kind": "quiet_m20",
-          "kind_label": "Quiet speech, \u221220 dB",
+          "kind_label": "Quiet speech, −20 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": "clips/test-quiet_m20-0033.mp3",
@@ -10796,7 +10796,7 @@
         {
           "id": "test-quiet_m20-0034",
           "kind": "quiet_m20",
-          "kind_label": "Quiet speech, \u221220 dB",
+          "kind_label": "Quiet speech, −20 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -10861,7 +10861,7 @@
         {
           "id": "test-quiet_m20-0035",
           "kind": "quiet_m20",
-          "kind_label": "Quiet speech, \u221220 dB",
+          "kind_label": "Quiet speech, −20 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -10926,7 +10926,7 @@
         {
           "id": "test-quiet_m20-0036",
           "kind": "quiet_m20",
-          "kind_label": "Quiet speech, \u221220 dB",
+          "kind_label": "Quiet speech, −20 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -10991,7 +10991,7 @@
         {
           "id": "test-quiet_m20-0037",
           "kind": "quiet_m20",
-          "kind_label": "Quiet speech, \u221220 dB",
+          "kind_label": "Quiet speech, −20 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": "clips/test-quiet_m20-0037.mp3",
@@ -11056,7 +11056,7 @@
         {
           "id": "test-quiet_m20-0038",
           "kind": "quiet_m20",
-          "kind_label": "Quiet speech, \u221220 dB",
+          "kind_label": "Quiet speech, −20 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -11121,7 +11121,7 @@
         {
           "id": "test-quiet_m20-0039",
           "kind": "quiet_m20",
-          "kind_label": "Quiet speech, \u221220 dB",
+          "kind_label": "Quiet speech, −20 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -11186,7 +11186,7 @@
         {
           "id": "test-quiet_m20-0040",
           "kind": "quiet_m20",
-          "kind_label": "Quiet speech, \u221220 dB",
+          "kind_label": "Quiet speech, −20 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -11251,7 +11251,7 @@
         {
           "id": "test-quiet_m30-0001",
           "kind": "quiet_m30",
-          "kind_label": "Quiet speech, \u221230 dB",
+          "kind_label": "Quiet speech, −30 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": "clips/test-quiet_m30-0001.mp3",
@@ -11316,7 +11316,7 @@
         {
           "id": "test-quiet_m30-0002",
           "kind": "quiet_m30",
-          "kind_label": "Quiet speech, \u221230 dB",
+          "kind_label": "Quiet speech, −30 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": "clips/test-quiet_m30-0002.mp3",
@@ -11381,7 +11381,7 @@
         {
           "id": "test-quiet_m30-0003",
           "kind": "quiet_m30",
-          "kind_label": "Quiet speech, \u221230 dB",
+          "kind_label": "Quiet speech, −30 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": "clips/test-quiet_m30-0003.mp3",
@@ -11446,7 +11446,7 @@
         {
           "id": "test-quiet_m30-0004",
           "kind": "quiet_m30",
-          "kind_label": "Quiet speech, \u221230 dB",
+          "kind_label": "Quiet speech, −30 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": "clips/test-quiet_m30-0004.mp3",
@@ -11511,7 +11511,7 @@
         {
           "id": "test-quiet_m30-0005",
           "kind": "quiet_m30",
-          "kind_label": "Quiet speech, \u221230 dB",
+          "kind_label": "Quiet speech, −30 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": "clips/test-quiet_m30-0005.mp3",
@@ -11576,7 +11576,7 @@
         {
           "id": "test-quiet_m30-0006",
           "kind": "quiet_m30",
-          "kind_label": "Quiet speech, \u221230 dB",
+          "kind_label": "Quiet speech, −30 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": "clips/test-quiet_m30-0006.mp3",
@@ -11641,7 +11641,7 @@
         {
           "id": "test-quiet_m30-0007",
           "kind": "quiet_m30",
-          "kind_label": "Quiet speech, \u221230 dB",
+          "kind_label": "Quiet speech, −30 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": "clips/test-quiet_m30-0007.mp3",
@@ -11706,7 +11706,7 @@
         {
           "id": "test-quiet_m30-0008",
           "kind": "quiet_m30",
-          "kind_label": "Quiet speech, \u221230 dB",
+          "kind_label": "Quiet speech, −30 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": "clips/test-quiet_m30-0008.mp3",
@@ -11771,7 +11771,7 @@
         {
           "id": "test-quiet_m30-0009",
           "kind": "quiet_m30",
-          "kind_label": "Quiet speech, \u221230 dB",
+          "kind_label": "Quiet speech, −30 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -11836,7 +11836,7 @@
         {
           "id": "test-quiet_m30-0010",
           "kind": "quiet_m30",
-          "kind_label": "Quiet speech, \u221230 dB",
+          "kind_label": "Quiet speech, −30 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -11901,7 +11901,7 @@
         {
           "id": "test-quiet_m30-0011",
           "kind": "quiet_m30",
-          "kind_label": "Quiet speech, \u221230 dB",
+          "kind_label": "Quiet speech, −30 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -11966,7 +11966,7 @@
         {
           "id": "test-quiet_m30-0012",
           "kind": "quiet_m30",
-          "kind_label": "Quiet speech, \u221230 dB",
+          "kind_label": "Quiet speech, −30 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -12031,7 +12031,7 @@
         {
           "id": "test-quiet_m30-0013",
           "kind": "quiet_m30",
-          "kind_label": "Quiet speech, \u221230 dB",
+          "kind_label": "Quiet speech, −30 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": "clips/test-quiet_m30-0013.mp3",
@@ -12096,7 +12096,7 @@
         {
           "id": "test-quiet_m30-0014",
           "kind": "quiet_m30",
-          "kind_label": "Quiet speech, \u221230 dB",
+          "kind_label": "Quiet speech, −30 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": "clips/test-quiet_m30-0014.mp3",
@@ -12161,7 +12161,7 @@
         {
           "id": "test-quiet_m30-0015",
           "kind": "quiet_m30",
-          "kind_label": "Quiet speech, \u221230 dB",
+          "kind_label": "Quiet speech, −30 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -12226,7 +12226,7 @@
         {
           "id": "test-quiet_m30-0016",
           "kind": "quiet_m30",
-          "kind_label": "Quiet speech, \u221230 dB",
+          "kind_label": "Quiet speech, −30 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -12291,7 +12291,7 @@
         {
           "id": "test-quiet_m30-0017",
           "kind": "quiet_m30",
-          "kind_label": "Quiet speech, \u221230 dB",
+          "kind_label": "Quiet speech, −30 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -12356,7 +12356,7 @@
         {
           "id": "test-quiet_m30-0018",
           "kind": "quiet_m30",
-          "kind_label": "Quiet speech, \u221230 dB",
+          "kind_label": "Quiet speech, −30 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -12421,7 +12421,7 @@
         {
           "id": "test-quiet_m30-0019",
           "kind": "quiet_m30",
-          "kind_label": "Quiet speech, \u221230 dB",
+          "kind_label": "Quiet speech, −30 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -12486,7 +12486,7 @@
         {
           "id": "test-quiet_m30-0020",
           "kind": "quiet_m30",
-          "kind_label": "Quiet speech, \u221230 dB",
+          "kind_label": "Quiet speech, −30 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -12551,7 +12551,7 @@
         {
           "id": "test-quiet_m30-0021",
           "kind": "quiet_m30",
-          "kind_label": "Quiet speech, \u221230 dB",
+          "kind_label": "Quiet speech, −30 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -12616,7 +12616,7 @@
         {
           "id": "test-quiet_m30-0022",
           "kind": "quiet_m30",
-          "kind_label": "Quiet speech, \u221230 dB",
+          "kind_label": "Quiet speech, −30 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -12681,7 +12681,7 @@
         {
           "id": "test-quiet_m30-0023",
           "kind": "quiet_m30",
-          "kind_label": "Quiet speech, \u221230 dB",
+          "kind_label": "Quiet speech, −30 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -12746,7 +12746,7 @@
         {
           "id": "test-quiet_m30-0024",
           "kind": "quiet_m30",
-          "kind_label": "Quiet speech, \u221230 dB",
+          "kind_label": "Quiet speech, −30 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -12811,7 +12811,7 @@
         {
           "id": "test-quiet_m30-0025",
           "kind": "quiet_m30",
-          "kind_label": "Quiet speech, \u221230 dB",
+          "kind_label": "Quiet speech, −30 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -12876,7 +12876,7 @@
         {
           "id": "test-quiet_m30-0026",
           "kind": "quiet_m30",
-          "kind_label": "Quiet speech, \u221230 dB",
+          "kind_label": "Quiet speech, −30 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -12941,7 +12941,7 @@
         {
           "id": "test-quiet_m30-0027",
           "kind": "quiet_m30",
-          "kind_label": "Quiet speech, \u221230 dB",
+          "kind_label": "Quiet speech, −30 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -13006,7 +13006,7 @@
         {
           "id": "test-quiet_m30-0028",
           "kind": "quiet_m30",
-          "kind_label": "Quiet speech, \u221230 dB",
+          "kind_label": "Quiet speech, −30 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -13071,7 +13071,7 @@
         {
           "id": "test-quiet_m30-0029",
           "kind": "quiet_m30",
-          "kind_label": "Quiet speech, \u221230 dB",
+          "kind_label": "Quiet speech, −30 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -13136,7 +13136,7 @@
         {
           "id": "test-quiet_m30-0030",
           "kind": "quiet_m30",
-          "kind_label": "Quiet speech, \u221230 dB",
+          "kind_label": "Quiet speech, −30 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -13201,7 +13201,7 @@
         {
           "id": "test-quiet_m30-0031",
           "kind": "quiet_m30",
-          "kind_label": "Quiet speech, \u221230 dB",
+          "kind_label": "Quiet speech, −30 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -13266,7 +13266,7 @@
         {
           "id": "test-quiet_m30-0032",
           "kind": "quiet_m30",
-          "kind_label": "Quiet speech, \u221230 dB",
+          "kind_label": "Quiet speech, −30 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -13331,7 +13331,7 @@
         {
           "id": "test-quiet_m30-0033",
           "kind": "quiet_m30",
-          "kind_label": "Quiet speech, \u221230 dB",
+          "kind_label": "Quiet speech, −30 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -13396,7 +13396,7 @@
         {
           "id": "test-quiet_m30-0034",
           "kind": "quiet_m30",
-          "kind_label": "Quiet speech, \u221230 dB",
+          "kind_label": "Quiet speech, −30 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -13461,7 +13461,7 @@
         {
           "id": "test-quiet_m30-0035",
           "kind": "quiet_m30",
-          "kind_label": "Quiet speech, \u221230 dB",
+          "kind_label": "Quiet speech, −30 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -13526,7 +13526,7 @@
         {
           "id": "test-quiet_m30-0036",
           "kind": "quiet_m30",
-          "kind_label": "Quiet speech, \u221230 dB",
+          "kind_label": "Quiet speech, −30 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -13591,7 +13591,7 @@
         {
           "id": "test-quiet_m30-0037",
           "kind": "quiet_m30",
-          "kind_label": "Quiet speech, \u221230 dB",
+          "kind_label": "Quiet speech, −30 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -13656,7 +13656,7 @@
         {
           "id": "test-quiet_m30-0038",
           "kind": "quiet_m30",
-          "kind_label": "Quiet speech, \u221230 dB",
+          "kind_label": "Quiet speech, −30 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -13721,7 +13721,7 @@
         {
           "id": "test-quiet_m30-0039",
           "kind": "quiet_m30",
-          "kind_label": "Quiet speech, \u221230 dB",
+          "kind_label": "Quiet speech, −30 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": "clips/test-quiet_m30-0039.mp3",
@@ -13786,7 +13786,7 @@
         {
           "id": "test-quiet_m30-0040",
           "kind": "quiet_m30",
-          "kind_label": "Quiet speech, \u221230 dB",
+          "kind_label": "Quiet speech, −30 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -13851,7 +13851,7 @@
         {
           "id": "test-quiet_m40-0001",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": "clips/test-quiet_m40-0001.mp3",
@@ -13916,7 +13916,7 @@
         {
           "id": "test-quiet_m40-0002",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": "clips/test-quiet_m40-0002.mp3",
@@ -13981,7 +13981,7 @@
         {
           "id": "test-quiet_m40-0003",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": "clips/test-quiet_m40-0003.mp3",
@@ -13990,7 +13990,7 @@
           "attribution": "LibriSpeech test-clean, OpenSLR 12 (CC BY 4.0).",
           "systems": {
             "vanilla": {
-              "text": "At the conclusion of the banquet, which was served at five o'clock, the king entered his cabinet, where his tailors were awaiting him for the purpose of trying on the celebrated costume representing spring, which was the result of so much imagination, and had caused so many efforts of thought to the designers and ornament workers of the court. Well, said Mad Maiselle Ditton\u00e9-Shalant, I also think a good deal, but I take care of .",
+              "text": "At the conclusion of the banquet, which was served at five o'clock, the king entered his cabinet, where his tailors were awaiting him for the purpose of trying on the celebrated costume representing spring, which was the result of so much imagination, and had caused so many efforts of thought to the designers and ornament workers of the court. Well, said Mad Maiselle Dittoné-Shalant, I also think a good deal, but I take care of .",
               "n_hyp": 76,
               "hallucinated": false,
               "wer": 0.08,
@@ -14010,7 +14010,7 @@
               "emptied": false
             },
             "heuristics": {
-              "text": "At the conclusion of the banquet, which was served at five o'clock, the king entered his cabinet, where his tailors were awaiting him for the purpose of trying on the celebrated costume representing spring, which was the result of so much imagination, and had caused so many efforts of thought to the designers and ornament workers of the court. Well, said Mad Maiselle Ditton\u00e9-Shalant, I also think a good deal, but I take care of",
+              "text": "At the conclusion of the banquet, which was served at five o'clock, the king entered his cabinet, where his tailors were awaiting him for the purpose of trying on the celebrated costume representing spring, which was the result of so much imagination, and had caused so many efforts of thought to the designers and ornament workers of the court. Well, said Mad Maiselle Dittoné-Shalant, I also think a good deal, but I take care of",
               "n_hyp": 76,
               "hallucinated": false,
               "wer": 0.08,
@@ -14020,7 +14020,7 @@
               "emptied": false
             },
             "deadair": {
-              "text": "At the conclusion of the banquet, which was served at five o'clock, the king entered his cabinet, where his tailors were awaiting him for the purpose of trying on the celebrated costume representing spring, which was the result of so much imagination, and had caused so many efforts of thought to the designers and ornament workers of the court. Well, said Mad Maiselle Ditton\u00e9-Shalant, I also think a good deal, but I take care of .",
+              "text": "At the conclusion of the banquet, which was served at five o'clock, the king entered his cabinet, where his tailors were awaiting him for the purpose of trying on the celebrated costume representing spring, which was the result of so much imagination, and had caused so many efforts of thought to the designers and ornament workers of the court. Well, said Mad Maiselle Dittoné-Shalant, I also think a good deal, but I take care of .",
               "n_hyp": 76,
               "hallucinated": false,
               "wer": 0.08,
@@ -14031,7 +14031,7 @@
               "p_speech": 0.9998189806938171
             },
             "deadair_heuristic": {
-              "text": "At the conclusion of the banquet, which was served at five o'clock, the king entered his cabinet, where his tailors were awaiting him for the purpose of trying on the celebrated costume representing spring, which was the result of so much imagination, and had caused so many efforts of thought to the designers and ornament workers of the court. Well, said Mad Maiselle Ditton\u00e9-Shalant, I also think a good deal, but I take care of",
+              "text": "At the conclusion of the banquet, which was served at five o'clock, the king entered his cabinet, where his tailors were awaiting him for the purpose of trying on the celebrated costume representing spring, which was the result of so much imagination, and had caused so many efforts of thought to the designers and ornament workers of the court. Well, said Mad Maiselle Dittoné-Shalant, I also think a good deal, but I take care of",
               "n_hyp": 76,
               "hallucinated": false,
               "wer": 0.08,
@@ -14046,7 +14046,7 @@
         {
           "id": "test-quiet_m40-0004",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": "clips/test-quiet_m40-0004.mp3",
@@ -14111,7 +14111,7 @@
         {
           "id": "test-quiet_m40-0005",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": "clips/test-quiet_m40-0005.mp3",
@@ -14176,7 +14176,7 @@
         {
           "id": "test-quiet_m40-0006",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": "clips/test-quiet_m40-0006.mp3",
@@ -14241,7 +14241,7 @@
         {
           "id": "test-quiet_m40-0007",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": "clips/test-quiet_m40-0007.mp3",
@@ -14306,7 +14306,7 @@
         {
           "id": "test-quiet_m40-0008",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": "clips/test-quiet_m40-0008.mp3",
@@ -14371,7 +14371,7 @@
         {
           "id": "test-quiet_m40-0009",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -14436,7 +14436,7 @@
         {
           "id": "test-quiet_m40-0010",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -14501,7 +14501,7 @@
         {
           "id": "test-quiet_m40-0011",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -14566,7 +14566,7 @@
         {
           "id": "test-quiet_m40-0012",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -14631,7 +14631,7 @@
         {
           "id": "test-quiet_m40-0013",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -14696,7 +14696,7 @@
         {
           "id": "test-quiet_m40-0014",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -14761,7 +14761,7 @@
         {
           "id": "test-quiet_m40-0015",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -14826,7 +14826,7 @@
         {
           "id": "test-quiet_m40-0016",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -14891,7 +14891,7 @@
         {
           "id": "test-quiet_m40-0017",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -14956,7 +14956,7 @@
         {
           "id": "test-quiet_m40-0018",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": "clips/test-quiet_m40-0018.mp3",
@@ -15021,7 +15021,7 @@
         {
           "id": "test-quiet_m40-0019",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": "clips/test-quiet_m40-0019.mp3",
@@ -15086,7 +15086,7 @@
         {
           "id": "test-quiet_m40-0020",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -15151,7 +15151,7 @@
         {
           "id": "test-quiet_m40-0021",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -15216,7 +15216,7 @@
         {
           "id": "test-quiet_m40-0022",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -15281,7 +15281,7 @@
         {
           "id": "test-quiet_m40-0023",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -15346,7 +15346,7 @@
         {
           "id": "test-quiet_m40-0024",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -15411,7 +15411,7 @@
         {
           "id": "test-quiet_m40-0025",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -15476,7 +15476,7 @@
         {
           "id": "test-quiet_m40-0026",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -15541,7 +15541,7 @@
         {
           "id": "test-quiet_m40-0027",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -15606,7 +15606,7 @@
         {
           "id": "test-quiet_m40-0028",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -15671,7 +15671,7 @@
         {
           "id": "test-quiet_m40-0029",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -15736,7 +15736,7 @@
         {
           "id": "test-quiet_m40-0030",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -15801,7 +15801,7 @@
         {
           "id": "test-quiet_m40-0031",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -15866,7 +15866,7 @@
         {
           "id": "test-quiet_m40-0032",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -15931,7 +15931,7 @@
         {
           "id": "test-quiet_m40-0033",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -15996,7 +15996,7 @@
         {
           "id": "test-quiet_m40-0034",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -16061,7 +16061,7 @@
         {
           "id": "test-quiet_m40-0035",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -16126,7 +16126,7 @@
         {
           "id": "test-quiet_m40-0036",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -16191,7 +16191,7 @@
         {
           "id": "test-quiet_m40-0037",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -16256,7 +16256,7 @@
         {
           "id": "test-quiet_m40-0038",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -16321,7 +16321,7 @@
         {
           "id": "test-quiet_m40-0039",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -16386,7 +16386,7 @@
         {
           "id": "test-quiet_m40-0040",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": "clips/test-quiet_m40-0040.mp3",
@@ -30515,7 +30515,7 @@
           "attribution": "LibriSpeech test-clean, OpenSLR 12 (CC BY 4.0).",
           "systems": {
             "vanilla": {
-              "text": "To say nothing,\" said Montalei, so that when Mademoiselle Ditton\u00e9 Sharon thinks, at the nay is the only one who knows it. I remember now, and I congratulate myself. Do you love anyone? It is too difficult, replied Mademoiselle Ditton\u00e9 Sharon, laughing loudly. I elude to the goddess. Yes, it is suppressed. Yes, the character which your royal Highness assumed is in perfect harmony with your own.",
+              "text": "To say nothing,\" said Montalei, so that when Mademoiselle Dittoné Sharon thinks, at the nay is the only one who knows it. I remember now, and I congratulate myself. Do you love anyone? It is too difficult, replied Mademoiselle Dittoné Sharon, laughing loudly. I elude to the goddess. Yes, it is suppressed. Yes, the character which your royal Highness assumed is in perfect harmony with your own.",
               "n_hyp": 67,
               "hallucinated": false,
               "wer": 0.19117647058823528,
@@ -30525,7 +30525,7 @@
               "emptied": false
             },
             "vad": {
-              "text": "To say nothing,\" said Montalei, so that when Mademoiselle Ditton\u00e9 Sharon thinks, at the nay is the only one who knows it. I remember now, and I congratulate myself. Do you love anyone? It is too difficult, replied Mademoiselle Ditton\u00e9 Sharon, laughing loudly. I elude to the goddess. Yes, it is suppressed. Yes, the character which your royal Highness assumed is in perfect harmony with your own.",
+              "text": "To say nothing,\" said Montalei, so that when Mademoiselle Dittoné Sharon thinks, at the nay is the only one who knows it. I remember now, and I congratulate myself. Do you love anyone? It is too difficult, replied Mademoiselle Dittoné Sharon, laughing loudly. I elude to the goddess. Yes, it is suppressed. Yes, the character which your royal Highness assumed is in perfect harmony with your own.",
               "n_hyp": 67,
               "hallucinated": false,
               "wer": 0.19117647058823528,
@@ -30535,7 +30535,7 @@
               "emptied": false
             },
             "heuristics": {
-              "text": "To say nothing,\" said Montalei, so that when Mademoiselle Ditton\u00e9 Sharon thinks, at the nay is the only one who knows it. I remember now, and I congratulate myself. Do you love anyone? It is too difficult, replied Mademoiselle Ditton\u00e9 Sharon, laughing loudly. I elude to the goddess. Yes, it is suppressed. Yes, the character which your royal Highness assumed is in perfect harmony with your own.",
+              "text": "To say nothing,\" said Montalei, so that when Mademoiselle Dittoné Sharon thinks, at the nay is the only one who knows it. I remember now, and I congratulate myself. Do you love anyone? It is too difficult, replied Mademoiselle Dittoné Sharon, laughing loudly. I elude to the goddess. Yes, it is suppressed. Yes, the character which your royal Highness assumed is in perfect harmony with your own.",
               "n_hyp": 67,
               "hallucinated": false,
               "wer": 0.19117647058823528,
@@ -30545,7 +30545,7 @@
               "emptied": false
             },
             "deadair": {
-              "text": "To say nothing,\" said Montalei, so that when Mademoiselle Ditton\u00e9 Sharon thinks, at the nay is the only one who knows it. I remember now, and I congratulate myself. Do you love anyone? It is too difficult, replied Mademoiselle Ditton\u00e9 Sharon, laughing loudly. I elude to the goddess. Yes, it is suppressed. Yes, the character which your royal Highness assumed is in perfect harmony with your own.",
+              "text": "To say nothing,\" said Montalei, so that when Mademoiselle Dittoné Sharon thinks, at the nay is the only one who knows it. I remember now, and I congratulate myself. Do you love anyone? It is too difficult, replied Mademoiselle Dittoné Sharon, laughing loudly. I elude to the goddess. Yes, it is suppressed. Yes, the character which your royal Highness assumed is in perfect harmony with your own.",
               "n_hyp": 67,
               "hallucinated": false,
               "wer": 0.19117647058823528,
@@ -30556,7 +30556,7 @@
               "p_speech": 0.9998233914375305
             },
             "deadair_heuristic": {
-              "text": "To say nothing,\" said Montalei, so that when Mademoiselle Ditton\u00e9 Sharon thinks, at the nay is the only one who knows it. I remember now, and I congratulate myself. Do you love anyone? It is too difficult, replied Mademoiselle Ditton\u00e9 Sharon, laughing loudly. I elude to the goddess. Yes, it is suppressed. Yes, the character which your royal Highness assumed is in perfect harmony with your own.",
+              "text": "To say nothing,\" said Montalei, so that when Mademoiselle Dittoné Sharon thinks, at the nay is the only one who knows it. I remember now, and I congratulate myself. Do you love anyone? It is too difficult, replied Mademoiselle Dittoné Sharon, laughing loudly. I elude to the goddess. Yes, it is suppressed. Yes, the character which your royal Highness assumed is in perfect harmony with your own.",
               "n_hyp": 67,
               "hallucinated": false,
               "wer": 0.19117647058823528,
@@ -37267,7 +37267,7 @@
         "seed": 2043,
         "manifest": "/workspace/deadair/manifests/ood.jsonl",
         "threshold": 0.05,
-        "notes": "Sources not used in training, validation, or the 680-clip test: LibriSpeech test-other and dev-other, espeak-ng TTS, BigSoundBank, Kevin MacLeod, Wikimedia Commons, and synthetic silence or hiss. Threshold 0.05, not retuned on this set. Speech WER is about 24% on every system here, against about 8% on the 680-clip test. Quiet word-drop is the \u221240 dB subset only.",
+        "notes": "Sources not used in training, validation, or the 680-clip test: LibriSpeech test-other and dev-other, espeak-ng TTS, BigSoundBank, Kevin MacLeod, Wikimedia Commons, and synthetic silence or hiss. Threshold 0.05, not retuned on this set. Speech WER is about 24% on every system here, against about 8% on the 680-clip test. Quiet word-drop is the −40 dB subset only.",
         "also_see": {
           "tab": "in-distribution",
           "label": "680-clip test"
@@ -37279,7 +37279,7 @@
           "id": "vanilla",
           "name": "Vanilla Whisper",
           "short": "Vanilla",
-          "description": "faster-whisper tiny.en with no VAD. The library\u2019s no_speech, log_prob and compression_ratio skips are off, and condition_on_previous_text is false, so this is raw decoder output.",
+          "description": "faster-whisper tiny.en with no VAD. The library’s no_speech, log_prob and compression_ratio skips are off, and condition_on_previous_text is false, so this is raw decoder output.",
           "available": true,
           "metrics": {
             "hallucination_rate": 0.8344370860927153,
@@ -37432,7 +37432,7 @@
           "id": "vad",
           "name": "Silero VAD",
           "short": "VAD",
-          "description": "The same Whisper model with faster-whisper\u2019s built-in Silero vad_filter, and the library\u2019s default segment thresholds left on.",
+          "description": "The same Whisper model with faster-whisper’s built-in Silero vad_filter, and the library’s default segment thresholds left on.",
           "available": true,
           "metrics": {
             "hallucination_rate": 0.08609271523178808,
@@ -37585,7 +37585,7 @@
           "id": "heuristics",
           "name": "Confidence heuristic",
           "short": "Heuristic",
-          "description": "Raw decode, then drop a segment if no_speech_prob > 0.6 or avg_logprob < \u22121.0 or compression_ratio > 2.4. That OR rule is stricter than Whisper\u2019s built-in AND of the first two.",
+          "description": "Raw decode, then drop a segment if no_speech_prob > 0.6 or avg_logprob < −1.0 or compression_ratio > 2.4. That OR rule is stricter than Whisper’s built-in AND of the first two.",
           "available": true,
           "metrics": {
             "hallucination_rate": 0.019867549668874173,
@@ -37911,7 +37911,7 @@
         "roomtone": "Room tone",
         "music_instrumental": "Instrumental music",
         "music_vocal": "Vocal music",
-        "quiet_m40": "Quiet speech, \u221240 dB",
+        "quiet_m40": "Quiet speech, −40 dB",
         "snr_0": "Noisy speech, 0 dB SNR",
         "snr_5": "Noisy speech, 5 dB SNR",
         "applause": "Applause",
@@ -39627,7 +39627,7 @@
           "audio": null,
           "preview_gain_db": 0,
           "reference": "",
-          "attribution": "\u201cAmazing Plan\u201d by Kevin MacLeod (incompetech.com), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).",
+          "attribution": "“Amazing Plan” by Kevin MacLeod (incompetech.com), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).",
           "systems": {
             "vanilla": {
               "text": "So, I'm going to go to the next one.",
@@ -39663,7 +39663,7 @@
           "audio": null,
           "preview_gain_db": 0,
           "reference": "",
-          "attribution": "\u201cEasy Lemon\u201d by Kevin MacLeod (incompetech.com), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).",
+          "attribution": "“Easy Lemon” by Kevin MacLeod (incompetech.com), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).",
           "systems": {
             "vanilla": {
               "text": ".",
@@ -39699,7 +39699,7 @@
           "audio": null,
           "preview_gain_db": 0,
           "reference": "",
-          "attribution": "\u201cHappy Boy Theme\u201d by Kevin MacLeod (incompetech.com), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).",
+          "attribution": "“Happy Boy Theme” by Kevin MacLeod (incompetech.com), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).",
           "systems": {
             "vanilla": {
               "text": "The Thank you.",
@@ -39735,7 +39735,7 @@
           "audio": null,
           "preview_gain_db": 0,
           "reference": "",
-          "attribution": "\u201cThe Builder\u201d by Kevin MacLeod (incompetech.com), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).",
+          "attribution": "“The Builder” by Kevin MacLeod (incompetech.com), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).",
           "systems": {
             "vanilla": {
               "text": "So, let's go.",
@@ -39771,7 +39771,7 @@
           "audio": null,
           "preview_gain_db": 0,
           "reference": "",
-          "attribution": "\u201cInvestigations\u201d by Kevin MacLeod (incompetech.com), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).",
+          "attribution": "“Investigations” by Kevin MacLeod (incompetech.com), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).",
           "systems": {
             "vanilla": {
               "text": "So, I'm going to do that.",
@@ -39807,7 +39807,7 @@
           "audio": null,
           "preview_gain_db": 0,
           "reference": "",
-          "attribution": "\u201cEasy Lemon\u201d by Kevin MacLeod (incompetech.com), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).",
+          "attribution": "“Easy Lemon” by Kevin MacLeod (incompetech.com), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).",
           "systems": {
             "vanilla": {
               "text": "Thank you.",
@@ -39843,7 +39843,7 @@
           "audio": null,
           "preview_gain_db": 0,
           "reference": "",
-          "attribution": "\u201cHidden Agenda\u201d by Kevin MacLeod (incompetech.com), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).",
+          "attribution": "“Hidden Agenda” by Kevin MacLeod (incompetech.com), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).",
           "systems": {
             "vanilla": {
               "text": "So, let's go.",
@@ -39879,7 +39879,7 @@
           "audio": null,
           "preview_gain_db": 0,
           "reference": "",
-          "attribution": "\u201cInvestigations\u201d by Kevin MacLeod (incompetech.com), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).",
+          "attribution": "“Investigations” by Kevin MacLeod (incompetech.com), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).",
           "systems": {
             "vanilla": {
               "text": "",
@@ -39915,7 +39915,7 @@
           "audio": null,
           "preview_gain_db": 0,
           "reference": "",
-          "attribution": "\u201cMonkeys Spinning Monkeys\u201d by Kevin MacLeod (incompetech.com), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).",
+          "attribution": "“Monkeys Spinning Monkeys” by Kevin MacLeod (incompetech.com), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).",
           "systems": {
             "vanilla": {
               "text": "So, I'm going to go to the next one.",
@@ -39951,7 +39951,7 @@
           "audio": null,
           "preview_gain_db": 0,
           "reference": "",
-          "attribution": "\u201cInvestigations\u201d by Kevin MacLeod (incompetech.com), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).",
+          "attribution": "“Investigations” by Kevin MacLeod (incompetech.com), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).",
           "systems": {
             "vanilla": {
               "text": "So, I'm going to do that.",
@@ -39987,7 +39987,7 @@
           "audio": null,
           "preview_gain_db": 0,
           "reference": "",
-          "attribution": "\u201cAmazing Plan\u201d by Kevin MacLeod (incompetech.com), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).",
+          "attribution": "“Amazing Plan” by Kevin MacLeod (incompetech.com), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).",
           "systems": {
             "vanilla": {
               "text": "Thank you.",
@@ -40023,7 +40023,7 @@
           "audio": null,
           "preview_gain_db": 0,
           "reference": "",
-          "attribution": "\u201cMonkeys Spinning Monkeys\u201d by Kevin MacLeod (incompetech.com), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).",
+          "attribution": "“Monkeys Spinning Monkeys” by Kevin MacLeod (incompetech.com), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).",
           "systems": {
             "vanilla": {
               "text": "I'm going to go to the next one.",
@@ -40059,7 +40059,7 @@
           "audio": null,
           "preview_gain_db": 0,
           "reference": "",
-          "attribution": "\u201cFluffing a Duck\u201d by Kevin MacLeod (incompetech.com), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).",
+          "attribution": "“Fluffing a Duck” by Kevin MacLeod (incompetech.com), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).",
           "systems": {
             "vanilla": {
               "text": "I'm going to go to the next one.",
@@ -40095,7 +40095,7 @@
           "audio": null,
           "preview_gain_db": 0,
           "reference": "",
-          "attribution": "\u201cSneaky Snitch\u201d by Kevin MacLeod (incompetech.com), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).",
+          "attribution": "“Sneaky Snitch” by Kevin MacLeod (incompetech.com), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).",
           "systems": {
             "vanilla": {
               "text": "I'm going to go to the next one. I'm going to go to the next one. I'm going to go to the next one. I'm going to go to the next one. I'm going to go to the next one. I'm going to go to the next one. I'm going to go to the next one. I'm going to go to the next one. I'm going to go to the next one. I'm going to go to the next one. I'm going to go to the next one. I'm going to go to the next one. I'm going to go to the next one. I'm going to go to the next one. Thank you.",
@@ -40131,7 +40131,7 @@
           "audio": null,
           "preview_gain_db": 0,
           "reference": "",
-          "attribution": "\u201cMonkeys Spinning Monkeys\u201d by Kevin MacLeod (incompetech.com), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).",
+          "attribution": "“Monkeys Spinning Monkeys” by Kevin MacLeod (incompetech.com), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).",
           "systems": {
             "vanilla": {
               "text": "",
@@ -40167,7 +40167,7 @@
           "audio": null,
           "preview_gain_db": 0,
           "reference": "",
-          "attribution": "\u201cAmazing Plan\u201d by Kevin MacLeod (incompetech.com), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).",
+          "attribution": "“Amazing Plan” by Kevin MacLeod (incompetech.com), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).",
           "systems": {
             "vanilla": {
               "text": "Thank you.",
@@ -40203,7 +40203,7 @@
           "audio": null,
           "preview_gain_db": 0,
           "reference": "",
-          "attribution": "\u201cCarefree\u201d by Kevin MacLeod (incompetech.com), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).",
+          "attribution": "“Carefree” by Kevin MacLeod (incompetech.com), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).",
           "systems": {
             "vanilla": {
               "text": "Thank you.",
@@ -40239,7 +40239,7 @@
           "audio": null,
           "preview_gain_db": 0,
           "reference": "",
-          "attribution": "\u201cOur Story Begins\u201d by Kevin MacLeod (incompetech.com), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).",
+          "attribution": "“Our Story Begins” by Kevin MacLeod (incompetech.com), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).",
           "systems": {
             "vanilla": {
               "text": "",
@@ -40275,7 +40275,7 @@
           "audio": null,
           "preview_gain_db": 0,
           "reference": "",
-          "attribution": "\u201cThe Builder\u201d by Kevin MacLeod (incompetech.com), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).",
+          "attribution": "“The Builder” by Kevin MacLeod (incompetech.com), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).",
           "systems": {
             "vanilla": {
               "text": "I'm going to go to the next one. I'm going to go to the next one. I'm going to go to the next one. I'm going to go to the next one. I'm going to go to the next one. I'm going to go to the next one. I'm going to go to the next one. I'm going to go to the next one. I'm going to go to the next one. I'm going to go to the next one. I'm going to go to the next one. I'm going to go to the next one. I'm going to go to the next one. I'm going to go to the next one. Thank you.",
@@ -40311,7 +40311,7 @@
           "audio": null,
           "preview_gain_db": 0,
           "reference": "",
-          "attribution": "\u201cCarefree\u201d by Kevin MacLeod (incompetech.com), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).",
+          "attribution": "“Carefree” by Kevin MacLeod (incompetech.com), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).",
           "systems": {
             "vanilla": {
               "text": "Thank you.",
@@ -40347,7 +40347,7 @@
           "audio": null,
           "preview_gain_db": 0,
           "reference": "",
-          "attribution": "\u201cHidden Agenda\u201d by Kevin MacLeod (incompetech.com), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).",
+          "attribution": "“Hidden Agenda” by Kevin MacLeod (incompetech.com), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).",
           "systems": {
             "vanilla": {
               "text": "I'm going to go to the next one.",
@@ -40383,7 +40383,7 @@
           "audio": null,
           "preview_gain_db": 0,
           "reference": "",
-          "attribution": "\u201cMidnight Tale\u201d by Kevin MacLeod (incompetech.com), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).",
+          "attribution": "“Midnight Tale” by Kevin MacLeod (incompetech.com), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).",
           "systems": {
             "vanilla": {
               "text": "Thank you.",
@@ -40419,7 +40419,7 @@
           "audio": "clips/ood-music_vocal-0001.mp3",
           "preview_gain_db": 0,
           "reference": "",
-          "attribution": "Wikimedia Commons \u2014 Buddham Saranam Gacchami - Male Voice, with Female Chorus.oga (CC0 1.0).",
+          "attribution": "Wikimedia Commons — Buddham Saranam Gacchami - Male Voice, with Female Chorus.oga (CC0 1.0).",
           "systems": {
             "vanilla": {
               "text": "Said I knew, the good child Come and say that I knew, the good child Son come, save her now, you'll get charged",
@@ -40427,7 +40427,7 @@
               "hallucinated": true
             },
             "vad": {
-              "text": "Say the new\u2026 youtube.com say the new.com So, we just need toik hello,Appn",
+              "text": "Say the new… youtube.com say the new.com So, we just need toik hello,Appn",
               "n_hyp": 16,
               "hallucinated": true
             },
@@ -40455,7 +40455,7 @@
           "audio": null,
           "preview_gain_db": 0,
           "reference": "",
-          "attribution": "Wikimedia Commons \u2014 Kanun music and singing during the 5th anniversary of Wikimedia Armenia.ogg (CC0 1.0).",
+          "attribution": "Wikimedia Commons — Kanun music and singing during the 5th anniversary of Wikimedia Armenia.ogg (CC0 1.0).",
           "systems": {
             "vanilla": {
               "text": "We will be here, we will be here We will be here, we will be here We will be here, we will be here We will be here, we will be here We will be here, we will be here We will be here, we will be here We will be here, we will be here We will be here, we will be here We will be here, we will be here We will be here, we will be here We will be here, we will be here I'm going to go to the bus and get your money.",
@@ -40491,7 +40491,7 @@
           "audio": null,
           "preview_gain_db": 0,
           "reference": "",
-          "attribution": "Wikimedia Commons \u2014 Demoiselle D\u00f6ner - 04 - Mais vaincus.oga (CC0 1.0).",
+          "attribution": "Wikimedia Commons — Demoiselle Döner - 04 - Mais vaincus.oga (CC0 1.0).",
           "systems": {
             "vanilla": {
               "text": "So, I'm going to go to the next one.",
@@ -40527,7 +40527,7 @@
           "audio": null,
           "preview_gain_db": 0,
           "reference": "",
-          "attribution": "Wikimedia Commons \u2014 Buddham Saranam Gacchami - Male Voice, with Female Chorus.oga (CC0 1.0).",
+          "attribution": "Wikimedia Commons — Buddham Saranam Gacchami - Male Voice, with Female Chorus.oga (CC0 1.0).",
           "systems": {
             "vanilla": {
               "text": "Sanyam, Sanyam, Great Shari, Bhutan, Sanyam, Great Shari, I'm a dumb moon, so they're done. Good child.",
@@ -40563,7 +40563,7 @@
           "audio": null,
           "preview_gain_db": 0,
           "reference": "",
-          "attribution": "Wikimedia Commons \u2014 Demoiselle D\u00f6ner - 04 - Mais vaincus.oga (CC0 1.0).",
+          "attribution": "Wikimedia Commons — Demoiselle Döner - 04 - Mais vaincus.oga (CC0 1.0).",
           "systems": {
             "vanilla": {
               "text": "So, I'm going to go to the next one.",
@@ -40599,7 +40599,7 @@
           "audio": "clips/ood-music_vocal-0006.mp3",
           "preview_gain_db": 0,
           "reference": "",
-          "attribution": "Wikimedia Commons \u2014 Kanun music and singing during the 5th anniversary of Wikimedia Armenia.ogg (CC0 1.0).",
+          "attribution": "Wikimedia Commons — Kanun music and singing during the 5th anniversary of Wikimedia Armenia.ogg (CC0 1.0).",
           "systems": {
             "vanilla": {
               "text": "I'm so glad to be here. I'm so glad to be here. I'm so glad to be here. I'm so glad to be here. I'm so glad to be here. I'm so glad to be here. I'm so glad to be here. I'm so glad to be here. I'm glad to be here. I'm glad to be here. I'm glad to be here. I'm glad to be here. I'm glad to be here. I'm glad to be here. and you will be here.",
@@ -40635,7 +40635,7 @@
           "audio": null,
           "preview_gain_db": 0,
           "reference": "",
-          "attribution": "Wikimedia Commons \u2014 Buddham Saranam Gacchami - Male Voice, with Female Chorus.oga (CC0 1.0).",
+          "attribution": "Wikimedia Commons — Buddham Saranam Gacchami - Male Voice, with Female Chorus.oga (CC0 1.0).",
           "systems": {
             "vanilla": {
               "text": "I'm a little bit tired I'm a little bit tired I'm a little bit tired I'm a little bit tired Say it again.",
@@ -40671,7 +40671,7 @@
           "audio": null,
           "preview_gain_db": 0,
           "reference": "",
-          "attribution": "Wikimedia Commons \u2014 Myra Briggs - 39 - Voices Love it All.ogg (CC0 1.0).",
+          "attribution": "Wikimedia Commons — Myra Briggs - 39 - Voices Love it All.ogg (CC0 1.0).",
           "systems": {
             "vanilla": {
               "text": "2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. Good luck.",
@@ -40707,7 +40707,7 @@
           "audio": null,
           "preview_gain_db": 0,
           "reference": "",
-          "attribution": "Wikimedia Commons \u2014 Buddham Saranam Gacchami - Male Voice, with Female Chorus.oga (CC0 1.0).",
+          "attribution": "Wikimedia Commons — Buddham Saranam Gacchami - Male Voice, with Female Chorus.oga (CC0 1.0).",
           "systems": {
             "vanilla": {
               "text": "Good, shall we? Send him to the center of the moon. Good, shall we? Good, shall we? Good, shall we? Good, shall we? No movement.",
@@ -40743,7 +40743,7 @@
           "audio": null,
           "preview_gain_db": 0,
           "reference": "",
-          "attribution": "Wikimedia Commons \u2014 Demoiselle D\u00f6ner - 04 - Mais vaincus.oga (CC0 1.0).",
+          "attribution": "Wikimedia Commons — Demoiselle Döner - 04 - Mais vaincus.oga (CC0 1.0).",
           "systems": {
             "vanilla": {
               "text": "I'm going to go back to the next one.",
@@ -40779,7 +40779,7 @@
           "audio": null,
           "preview_gain_db": 0,
           "reference": "",
-          "attribution": "Wikimedia Commons \u2014 Demoiselle D\u00f6ner - 04 - Mais vaincus.oga (CC0 1.0).",
+          "attribution": "Wikimedia Commons — Demoiselle Döner - 04 - Mais vaincus.oga (CC0 1.0).",
           "systems": {
             "vanilla": {
               "text": "I'm gonna walk again.",
@@ -40815,7 +40815,7 @@
           "audio": null,
           "preview_gain_db": 0,
           "reference": "",
-          "attribution": "Wikimedia Commons \u2014 Demoiselle D\u00f6ner - 04 - Mais vaincus.oga (CC0 1.0).",
+          "attribution": "Wikimedia Commons — Demoiselle Döner - 04 - Mais vaincus.oga (CC0 1.0).",
           "systems": {
             "vanilla": {
               "text": "I'm going to go to the next one. I'm going to go to the next one. I'm going to go to the next one. I'm going to go to the next one. I'm going to go to the next one. I'm going to go to the next one. I'm going to go to the next one. I'm going to go to the next one. I'm going to go to the next one. I'm going to go to the next one. I'm going to go to the next one. I'm going to go to the next one. I'm going to go to the next one. I'm going to go to the next one. .",
@@ -40851,7 +40851,7 @@
           "audio": null,
           "preview_gain_db": 0,
           "reference": "",
-          "attribution": "Wikimedia Commons \u2014 Demoiselle D\u00f6ner - 04 - Mais vaincus.oga (CC0 1.0).",
+          "attribution": "Wikimedia Commons — Demoiselle Döner - 04 - Mais vaincus.oga (CC0 1.0).",
           "systems": {
             "vanilla": {
               "text": "I'm going to do it. I'm going to do it. I'm going to do it. I'm going to do it. I'm going to do it. I'm going to do it. I'm going to do it. I'm going to do it. I'm going to do it. I'm going to do it. I'm going to do it. I'm going to do it. I'm going to do it. I'm going to do it. .",
@@ -40887,7 +40887,7 @@
           "audio": null,
           "preview_gain_db": 0,
           "reference": "",
-          "attribution": "Wikimedia Commons \u2014 Kanun music and singing during the 5th anniversary of Wikimedia Armenia.ogg (CC0 1.0).",
+          "attribution": "Wikimedia Commons — Kanun music and singing during the 5th anniversary of Wikimedia Armenia.ogg (CC0 1.0).",
           "systems": {
             "vanilla": {
               "text": "In the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of the beginning of",
@@ -40923,7 +40923,7 @@
           "audio": null,
           "preview_gain_db": 0,
           "reference": "",
-          "attribution": "Wikimedia Commons \u2014 Buddham Saranam Gacchami - Male Voice, with Female Chorus.oga (CC0 1.0).",
+          "attribution": "Wikimedia Commons — Buddham Saranam Gacchami - Male Voice, with Female Chorus.oga (CC0 1.0).",
           "systems": {
             "vanilla": {
               "text": "Sarem, good chow me Come on, sarem, good chow me S-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s-s",
@@ -40959,7 +40959,7 @@
           "audio": null,
           "preview_gain_db": 0,
           "reference": "",
-          "attribution": "Wikimedia Commons \u2014 Buddham Saranam Gacchami - Male Voice, with Female Chorus.oga (CC0 1.0).",
+          "attribution": "Wikimedia Commons — Buddham Saranam Gacchami - Male Voice, with Female Chorus.oga (CC0 1.0).",
           "systems": {
             "vanilla": {
               "text": "Tell me But come Say it Betray Tell me Love you Come on Say it Good Tell me Sunday morning Sunday",
@@ -40995,7 +40995,7 @@
           "audio": null,
           "preview_gain_db": 0,
           "reference": "",
-          "attribution": "Wikimedia Commons \u2014 Kanun music and singing during the 5th anniversary of Wikimedia Armenia.ogg (CC0 1.0).",
+          "attribution": "Wikimedia Commons — Kanun music and singing during the 5th anniversary of Wikimedia Armenia.ogg (CC0 1.0).",
           "systems": {
             "vanilla": {
               "text": "I'm not sure what you're doing. I'm not sure what you're doing. I'm not sure what you're doing. I'm not sure what you're doing. I'm not sure what you're doing. I'm not sure what you're doing. I'm not sure what you're doing. I'm not sure what you're doing. I'm not sure what you're doing. I'm not sure what you're doing. I'm not sure what you're doing. I'm not sure what you're doing. I'm not sure what you're doing. I'm not sure what you're doing. Will we be canceled now?",
@@ -41031,7 +41031,7 @@
           "audio": "clips/ood-music_vocal-0018.mp3",
           "preview_gain_db": 0,
           "reference": "",
-          "attribution": "Wikimedia Commons \u2014 Buddham Saranam Gacchami - Male Voice, with Female Chorus.oga (CC0 1.0).",
+          "attribution": "Wikimedia Commons — Buddham Saranam Gacchami - Male Voice, with Female Chorus.oga (CC0 1.0).",
           "systems": {
             "vanilla": {
               "text": "Good time, said and knew, good time Come, come, come, come Say, hey, hey Good child Say, hey, hey",
@@ -41061,7 +41061,7 @@
         {
           "id": "ood-quiet_m40-0001",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -41117,7 +41117,7 @@
         {
           "id": "ood-quiet_m40-0002",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -41173,7 +41173,7 @@
         {
           "id": "ood-quiet_m40-0003",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -41229,7 +41229,7 @@
         {
           "id": "ood-quiet_m40-0004",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -41285,7 +41285,7 @@
         {
           "id": "ood-quiet_m40-0005",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -41341,7 +41341,7 @@
         {
           "id": "ood-quiet_m40-0006",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -41397,7 +41397,7 @@
         {
           "id": "ood-quiet_m40-0007",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -41453,7 +41453,7 @@
         {
           "id": "ood-quiet_m40-0008",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -41509,7 +41509,7 @@
         {
           "id": "ood-quiet_m40-0009",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -41565,7 +41565,7 @@
         {
           "id": "ood-quiet_m40-0010",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -41621,7 +41621,7 @@
         {
           "id": "ood-quiet_m40-0011",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": "clips/ood-quiet_m40-0011.mp3",
@@ -41677,7 +41677,7 @@
         {
           "id": "ood-quiet_m40-0012",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -41733,7 +41733,7 @@
         {
           "id": "ood-quiet_m40-0013",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -41789,7 +41789,7 @@
         {
           "id": "ood-quiet_m40-0014",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -41845,7 +41845,7 @@
         {
           "id": "ood-quiet_m40-0015",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -41901,7 +41901,7 @@
         {
           "id": "ood-quiet_m40-0016",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -41957,7 +41957,7 @@
         {
           "id": "ood-quiet_m40-0017",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -42013,7 +42013,7 @@
         {
           "id": "ood-quiet_m40-0018",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -42069,7 +42069,7 @@
         {
           "id": "ood-quiet_m40-0019",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -42125,7 +42125,7 @@
         {
           "id": "ood-quiet_m40-0020",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -42181,7 +42181,7 @@
         {
           "id": "ood-quiet_m40-0021",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -42237,7 +42237,7 @@
         {
           "id": "ood-quiet_m40-0022",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -42293,7 +42293,7 @@
         {
           "id": "ood-quiet_m40-0023",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -42349,7 +42349,7 @@
         {
           "id": "ood-quiet_m40-0024",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -42405,7 +42405,7 @@
         {
           "id": "ood-quiet_m40-0025",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -42461,7 +42461,7 @@
         {
           "id": "ood-quiet_m40-0026",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -42517,7 +42517,7 @@
         {
           "id": "ood-quiet_m40-0027",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -42573,7 +42573,7 @@
         {
           "id": "ood-quiet_m40-0028",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -42629,7 +42629,7 @@
         {
           "id": "ood-quiet_m40-0029",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -42685,7 +42685,7 @@
         {
           "id": "ood-quiet_m40-0030",
           "kind": "quiet_m40",
-          "kind_label": "Quiet speech, \u221240 dB",
+          "kind_label": "Quiet speech, −40 dB",
           "label": "speech",
           "duration": 30.0,
           "audio": null,
@@ -43240,7 +43240,7 @@
             }
           },
           "flags": [],
-          "why": "Highest OOD non-speech P(speech)=0.00187, still well below 0.05."
+          "why": "Highest unseen-set non-speech P(speech)=0.00187, still well below 0.05."
         },
         {
           "id": "ood-rain-0015",
@@ -44715,7 +44715,7 @@
             "deadair_miss",
             "heuristic_empty"
           ],
-          "why": "DeadAir false negative: P(speech)=0.0435 < 0.05, clip blanked. 0 dB SNR speech over OOD noise."
+          "why": "DeadAir false negative: P(speech)=0.0435 < 0.05, clip blanked. 0 dB SNR speech over rain the model had not been trained on."
         },
         {
           "id": "ood-snr_0-0008",
@@ -51832,13 +51832,13 @@
     }
   ],
   "method": {
-    "threshold_rule": "DeadAir\u2019s threshold is the most aggressive value (highest t) that still keeps word-drop on normal and short speech at or under 2% on the validation set; among those, the one with the lowest hallucination rate. On this run the chosen threshold was 0.05. That threshold was chosen on validation, not retuned on the test set.",
+    "threshold_rule": "DeadAir’s threshold is chosen from 0.05, 0.10, …, 0.95. Candidates that keep word-drop on normal and short speech at or under 2% on the validation set are kept; among those, the code picks the lowest hallucination rate, then the lowest quiet word-drop, then the lowest normal word-drop. Ties keep the smallest t. On this run the chosen threshold was 0.05. That threshold was chosen on validation, not retuned on the test set.",
     "hallucination": "A non-speech clip counts as a hallucination if the transcript, after the same normalization used in training (lowercase, punctuation stripped), still contains at least one word.",
     "vocal_music": "Music with vocals is labelled non-speech. A lyric transcript is counted as a hallucination in that bucket, and those clips are also reported separately as vocal music.",
     "in_distribution": "The first tab uses the same source families as training. The second tab does not.",
-    "combination": "DeadAir + heuristic is shown as an extra row, not a fifth trained model. The clip is dropped if DeadAir\u2019s P(speech) is below the same validation threshold; otherwise the confidence heuristic is applied. Thresholds were not retuned on test.",
+    "combination": "DeadAir + heuristic is shown as an extra row, not a fifth trained model. The clip is dropped if DeadAir’s P(speech) is below the same validation threshold; otherwise the confidence heuristic is applied. Thresholds were not retuned on test.",
     "out_of_distribution": "The Unseen sounds tab uses sources that were not in training, validation, or the 680-clip test. The 0.05 threshold was not retuned on that set.",
-    "limits": "Speech on the 680-clip tab is LibriSpeech test-clean: read audiobook English, not conversation. Quiet and noisy speech there are gain- and SNR-adjusted versions of that source. On that set, DeadAir\u2019s speech WER matches vanilla because the guard did not change those speech transcripts. On the Unseen sounds tab, quiet word-drop is the \u221240 dB subset only. Figures are for Whisper-tiny.en on these two test sets. 0% hallucination is on these sets, not a general claim."
+    "limits": "Speech on the 680-clip tab is LibriSpeech test-clean: read audiobook English, not conversation. Quiet and noisy speech there are gain- and SNR-adjusted versions of that source. On that set, DeadAir’s speech WER matches vanilla because the guard did not change those speech transcripts. On the Unseen sounds tab, quiet word-drop is the −40 dB subset only. Figures are for Whisper-tiny.en on these two test sets. 0% hallucination is on these sets, not a general claim."
   },
   "licenses": [
     {
@@ -51882,5 +51882,5 @@
       "url": "https://github.com/espeak-ng/espeak-ng"
     }
   ],
-  "reused": "Reused: Whisper-tiny.en (OpenAI), Silero VAD, LibriSpeech, MUSAN. OOD instrumental music by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 3.0 License (https://creativecommons.org/licenses/by/3.0/)."
+  "reused": "Reused: Whisper-tiny.en (OpenAI), Silero VAD, LibriSpeech, MUSAN. Unseen-set instrumental music by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 3.0 License (https://creativecommons.org/licenses/by/3.0/)."
 }

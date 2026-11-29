@@ -281,6 +281,7 @@ function render(data) {
     <footer class="foot scroll-in">
       <div class="wrap">
         <p>${escapeHtml(data.reused || "Reused: Whisper-tiny.en (OpenAI), Silero VAD, LibriSpeech, MUSAN.")}</p>
+        <p class="repo"><a href="https://github.com/comzzy/deadair" target="_blank" rel="noopener noreferrer">Code on GitHub</a></p>
       </div>
     </footer>
   `;
@@ -850,7 +851,7 @@ function renderMethod(data) {
     .map((l) => {
       const label = `${l.source} — ${l.license}`;
       const link = l.url
-        ? `<a href="${escapeAttr(l.url)}" rel="noreferrer">${escapeHtml(label)}</a>`
+        ? `<a href="${escapeAttr(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`
         : escapeHtml(label);
       const credit = l.credit ? `<span class="license-credit">${escapeHtml(l.credit)}</span>` : "";
       return `<li>${link}${credit}</li>`;

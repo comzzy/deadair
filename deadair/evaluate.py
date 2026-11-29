@@ -50,7 +50,11 @@ def tune_threshold(rows: list[dict], probs: dict[str, float]) -> float:
     """Pick t (suppress if p < t) on a scored list of val recipes with vanilla text.
 
     We don't re-transcribe: for each t, DeadAir text is empty if p<t else vanilla text.
-    Prefer low normal-speech word-drop, then low quiet word-drop, then low hallucination.
+    Candidates are 0.05, 0.10, ..., 0.95. First keep those with normal/short-speech
+    word-drop <= 2% (or all candidates if none qualify). Among the remainder, pick
+    the lowest hallucination rate, then the lowest quiet word-drop, then the lowest
+    normal word-drop. Ties keep the smallest t, because candidates are sorted
+    ascending and the sort is stable.
     """
     candidates = [i / 100 for i in range(5, 96, 5)]
     speech_normal = [r for r in rows if r["kind"] in {"speech_normal", "speech_short"}]

@@ -215,7 +215,10 @@ def main(argv: list[str] | None = None) -> None:
             f"val_loss={val['loss']:.4f} val_acc={val['acc']:.3f}",
             flush=True,
         )
-        score = val["acc"]
+        # Prefer higher val accuracy; if accuracy ties, keep the lower val loss.
+        # A placeholder threshold of 0.5 is stored here (the training metric uses
+        # sigmoid >= 0.5). The eval threshold is chosen later with --tune-manifest.
+        score = (val["acc"], -val["loss"])
         if best is None or score > best:
             best = score
             meta = {
@@ -231,7 +234,8 @@ def main(argv: list[str] | None = None) -> None:
                 "val": val,
             }
             save_ckpt(best_path, model, meta)
-    print(f"wrote {best_path} (best val acc={best:.3f})")
+    acc = best[0] if best is not None else 0.0
+    print(f"wrote {best_path} (best val acc={acc:.3f})")
 
 
 if __name__ == "__main__":

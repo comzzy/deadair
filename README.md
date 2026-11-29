@@ -8,7 +8,7 @@ The page source is in `site/`.
 
 ## How it works
 
-Audio is resampled to 16 kHz. A frozen Whisper-tiny.en encoder produces frame features. A two-layer transformer with attention pooling outputs P(speech). The threshold is the most aggressive value (highest t) that still keeps word-drop on normal and short speech at or under 2% on the validation set; among those, the one with the lowest hallucination rate. On these runs the chosen threshold was 0.05. It was not retuned on either test set.
+Audio is resampled to 16 kHz. A frozen Whisper-tiny.en encoder produces frame features. A two-layer transformer with attention pooling outputs P(speech). The threshold is chosen from 0.05, 0.10, …, 0.95. Candidates that keep word-drop on normal and short speech at or under 2% on the validation set are kept; among those, the code picks the lowest hallucination rate, then the lowest quiet word-drop, then the lowest normal word-drop. Ties keep the smallest t. On these runs that value was 0.05. It was not retuned on either test set.
 
 Four systems are compared on the same clips:
 
@@ -42,7 +42,7 @@ Put the source audio under `data/raw/` as described in `RUNBOOK_VAST.md`, then:
 ./scripts/run_vast.sh
 ```
 
-Individual steps: `python -m deadair prepare`, `python -m deadair train --help`, `python -m deadair evaluate --help`. The trained guard used in the tables below is `checkpoints/deadair.pt`.
+Individual steps: `python -m deadair prepare`, `python -m deadair train --help`, `python -m deadair evaluate --help`. The trained guard used in the tables below is `checkpoints/deadair.pt`. Training ran for 8 epochs. The saved file is the epoch-1 weights: that was the first epoch to reach 100% validation accuracy, and later epochs also reached 100% but were not written, because the trainer only saved when validation accuracy strictly improved.
 
 ## 680-clip test
 

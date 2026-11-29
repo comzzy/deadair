@@ -481,9 +481,11 @@ def method_notes(summary: dict | None, has_deadair: bool, extra_note: str | None
     )
     return {
         "threshold_rule": (
-            "DeadAir’s threshold is the most aggressive value (highest t) that still "
-            "keeps word-drop on normal and short speech at or under 2% on the "
-            "validation set; among those, the one with the lowest hallucination rate. "
+            "DeadAir’s threshold is chosen from 0.05, 0.10, …, 0.95. Candidates that "
+            "keep word-drop on normal and short speech at or under 2% on the "
+            "validation set are kept; among those, the code picks the lowest "
+            "hallucination rate, then the lowest quiet word-drop, then the lowest "
+            "normal word-drop. Ties keep the smallest t. "
             + t_txt
             + "That threshold was chosen on validation, not retuned on the test set."
         ),
@@ -1001,7 +1003,7 @@ def main() -> None:
         "licenses": merged_licenses(results),
         "reused": (
             "Reused: Whisper-tiny.en (OpenAI), Silero VAD, LibriSpeech, MUSAN. "
-            "OOD instrumental music by Kevin MacLeod (incompetech.com), licensed "
+            "Unseen-set instrumental music by Kevin MacLeod (incompetech.com), licensed "
             "under Creative Commons: By Attribution 3.0 License "
             "(https://creativecommons.org/licenses/by/3.0/)."
         ),

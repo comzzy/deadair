@@ -291,6 +291,7 @@ a:hover {
 
 .toolbar .wrap {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--gutter);
   min-height: 48px;
@@ -347,7 +348,6 @@ a:hover {
   font-size: 12px;
   line-height: 16px;
   color: var(--muted);
-  white-space: nowrap;
 }
 
 /* ---------- ranking table ---------- */
@@ -1072,6 +1072,8 @@ a:hover {
   text-align: left;
   font-size: 14px;
   line-height: 24px;
+  min-width: 24px;
+  min-height: 24px;
 }
 
 .kind-row button:hover {
@@ -1142,6 +1144,14 @@ a:hover {
   padding: 0;
 }
 
+.licenses a,
+.foot a {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+  padding: 4px 0;
+}
+
 .foot {
   margin-top: 48px;
   padding-block: 16px 32px;
@@ -1153,6 +1163,10 @@ a:hover {
 
 .foot p {
   margin: 0;
+}
+
+.foot .repo {
+  margin-top: 8px;
 }
 
 .boot {

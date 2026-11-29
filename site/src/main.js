@@ -407,7 +407,7 @@ function metricCells(system, peers) {
     return `<div class="c-metric" data-i="${i}" data-raw="${raw ?? ""}" data-unit="${def.unit}">
       <span class="metric-label">${escapeHtml(def.short || def.label)}</span>
       <span data-val>${escapeHtml(main)}</span>
-      ${sub ? `<span class="metric-sub">${escapeHtml(sub)}</span>` : ""}
+      <span class="metric-sub">${sub ? escapeHtml(sub) : ""}</span>
       ${bar}
     </div>`;
   }).join("");
@@ -416,7 +416,7 @@ function metricCells(system, peers) {
 function rankRow(system, rank, peers) {
   const n = String(rank).padStart(2, "0");
   return `
-    <div class="rank-row" role="row" data-sys="${system.id}">
+    <div class="rank-row" role="row" data-sys="${system.id}" data-rank="${rank}">
       <div class="c-rank">${n}</div>
       <div class="c-sys">
         <p class="sys-name">${escapeHtml(system.name || system.id)}</p>
@@ -818,6 +818,7 @@ function applySort(key) {
   ranked.forEach(({ system, rank }) => {
     const row = holder.querySelector(`[data-sys="${system.id}"]`);
     if (row) {
+      row.setAttribute("data-rank", String(rank));
       const num = row.querySelector(".c-rank");
       if (num) num.textContent = String(rank).padStart(2, "0");
     }

@@ -100,3 +100,5 @@ Per-file unseen-set attributions are in `results/ood_licenses.json`.
 These figures are for Whisper-tiny.en on these two test sets. The threshold was tuned on a validation set built from the same source families as the 680-clip test. 0% hallucination is on these sets, not a general claim.
 
 Speech on the 680-clip tab is LibriSpeech test-clean: read audiobook English, not conversation. Quiet and noisy speech there are gain- and SNR-adjusted versions of that source.
+
+Keyboard-typing clips in the test sets are built from only two source recordings. Short recordings are tiled to length without randomisation, so several typing clips are identical. That makes the typing category less varied than its clip count suggests.
